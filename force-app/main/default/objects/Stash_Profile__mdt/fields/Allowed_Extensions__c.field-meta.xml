@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Allowed_Extensions__c</fullName>
+    <label>Allowed Extensions</label>
+    <description>Comma-separated, no dots. Example: pdf,png,jpg. Blank = any type the org allows.</description>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

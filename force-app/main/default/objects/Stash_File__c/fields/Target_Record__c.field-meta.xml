@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Target_Record__c</fullName>
+    <label>Target Record Id</label>
+    <description>The record the session was meant to attach files to, if any.</description>
+    <formula>Session__r.Target_Record_Id__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <type>Text</type>
+</CustomField>

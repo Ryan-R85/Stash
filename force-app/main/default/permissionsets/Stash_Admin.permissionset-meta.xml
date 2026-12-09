@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Admin access to Stash sessions and files, for setup and testing.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Stash Admin</label>
+    <classAccesses><apexClass>StashController</apexClass><enabled>true</enabled></classAccesses>
+    <fieldPermissions><editable>true</editable><field>ContentVersion.Stash_Token_fileupload__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Session__c.Allowed_Extensions__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Session__c.Expires_At__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Session__c.Max_File_Size_MB__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Session__c.Max_Files__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Session__c.Name_Template__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Session__c.Profile__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Session__c.Target_Record_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Session__c.Token__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_File__c.Document_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_File__c.Extension__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_File__c.File_Name__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_File__c.Size_Bytes__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_File__c.Attached__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_File__c.Uploaded_By__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Stash_File__c.Session_Number__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Stash_File__c.Session_Expires__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Stash_File__c.Target_Record__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Stash_File__c.Profile_Used__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Stash_File__c.Upload_Status__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Abandoned_Upload__c.Size_Bytes__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Abandoned_Upload__c.Uploaded_At__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Abandoned_Upload__c.Session_Ended_At__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Abandoned_Upload__c.Uploaded_By_Name__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Abandoned_Upload__c.Uploaded_By__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Abandoned_Upload__c.Profile__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Abandoned_Upload__c.Session_Number__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Abandoned_Upload__c.Target_Record_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Abandoned_Upload__c.Details__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Abandoned_Upload__c.File_Name__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Abandoned_Upload__c.Extension__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Abandoned_Upload__c.Document_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Session__c.Box_Key__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Session__c.Closed__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Session__c.Max_Total_MB__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Upload_History__c.Document_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Upload_History__c.File_Name__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Upload_History__c.Extension__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Upload_History__c.Size_Bytes__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Upload_History__c.Uploaded_At__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Upload_History__c.Target_Record_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Upload_History__c.Box_Key__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>true</editable><field>Stash_Upload_History__c.Profile__c</field><readable>true</readable></fieldPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Stash_Session__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Stash_File__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Stash_Abandoned_Upload__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <objectPermissions><allowCreate>true</allowCreate><allowDelete>true</allowDelete><allowEdit>true</allowEdit><allowRead>true</allowRead><modifyAllRecords>true</modifyAllRecords><object>Stash_Upload_History__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <tabSettings><tab>Stash_Session__c</tab><visibility>Visible</visibility></tabSettings>
+    <tabSettings><tab>Stash_File__c</tab><visibility>Visible</visibility></tabSettings>
+    <tabSettings><tab>Stash_Abandoned_Upload__c</tab><visibility>Visible</visibility></tabSettings>
+</PermissionSet>

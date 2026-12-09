@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Stash File</label>
+    <pluralLabel>Stash Files</pluralLabel>
+    <nameField>
+        <label>File Record</label>
+        <type>AutoNumber</type>
+        <displayFormat>SF-{000000}</displayFormat>
+        <startingNumber>1</startingNumber>
+    </nameField>
+    <description>One uploaded file in a Stash session. Stash reads this instead of Salesforce Files, because guest users cannot read file records. Guests have no direct access.</description>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ControlledByParent</sharingModel>
+    <enableActivities>false</enableActivities>
+    <enableReports>true</enableReports>
+    <enableHistory>false</enableHistory>
+    <enableSearch>false</enableSearch>
+    <enableBulkApi>false</enableBulkApi>
+    <enableSharing>false</enableSharing>
+    <enableStreamingApi>false</enableStreamingApi>
+    <allowInChatterGroups>false</allowInChatterGroups>
+</CustomObject>

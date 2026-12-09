@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Name_Template__c</fullName>
+    <label>Resolved Name Template</label>
+    <description>The profile's template with record fields and variables already filled in. {original} {index} {date} {time} are filled per file.</description>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Abandoned Upload</label>
+    <pluralLabel>Abandoned Uploads</pluralLabel>
+    <nameField>
+        <label>Abandoned Upload Number</label>
+        <type>AutoNumber</type>
+        <displayFormat>AU-{000000}</displayFormat>
+        <startingNumber>1</startingNumber>
+    </nameField>
+    <description>A Stash upload that was never linked to a record and whose session has ended. Filled in by the nightly Stash cleanup. Review, attach the file to a record, or delete it.</description>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>Private</sharingModel>
+    <enableActivities>false</enableActivities>
+    <enableReports>true</enableReports>
+    <enableHistory>false</enableHistory>
+    <enableSearch>true</enableSearch>
+    <enableBulkApi>true</enableBulkApi>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <allowInChatterGroups>false</allowInChatterGroups>
+</CustomObject>

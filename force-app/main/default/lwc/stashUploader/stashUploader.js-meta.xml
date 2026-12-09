@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Stash Uploader</masterLabel>
+    <description>Drag and drop file uploader for guests and signed-in users. Works on Experience Cloud pages, record and app pages, and Screen Flows. Limits, allowed types, objects and file renaming are enforced on the server.</description>
+    <targets>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="label" type="String" default="Upload files" label="Title"/>
+            <property name="subtitle" type="String" label="Subtitle"/>
+            <property name="profile" type="String" label="Stash profile" description="DeveloperName of a Stash Profile. Leave blank to use this site's API name, then Default."/>
+            <property name="maxFilesOverride" type="Integer" label="Max files (this placement)" description="Optional. Can only lower the profile's limit."/>
+            <property name="boxId" type="String" label="Box name" description="Name this upload box, like proofs or photos. Boxes with different names never show each other's earlier files."/>
+            <property name="allowedExtensionsOverride" type="String" label="Allowed file types (this box)" description="Optional, like pdf,png. Narrows the profile's allowed types for this box only."/>
+            <property name="recordKey" type="String" label="Record key" description="Secret for the record, when the profile sets a Record Key Field."/>
+            <property name="nameVariables" type="String" label="File name variables" description="Values for {var.Key} in the profile's file name template, like Project=Apollo;Region=West."/>
+            <property name="accentColor" type="Color" default="#0B5CAB" label="Accent color"/>
+            <property name="customCss" type="String" label="Custom CSS" description="Your own CSS rules for this uploader. Example: .cu { --cu-radius: 4px; --cu-bg: #f8fafc; } .cu-title { font-size: 1.4rem; }"/>
+            <property name="showDebugPanel" type="Boolean" default="false" label="Show debug panel" description="Shows the event log, a Run diagnostics button and full error details under the uploader. Leave off for visitors."/>
+            <property name="classicButton" type="Boolean" label="Show Salesforce upload button" description="Turn on if the drag and drop area does not respond on your site."/>
+        </targetConfig>
+        <targetConfig targets="lightning__RecordPage,lightning__AppPage,lightning__HomePage">
+            <property name="label" type="String" default="Upload files" label="Title"/>
+            <property name="subtitle" type="String" label="Subtitle"/>
+            <property name="profile" type="String" label="Stash profile" description="DeveloperName of a Stash Profile. Leave blank to use Default."/>
+            <property name="maxFilesOverride" type="Integer" label="Max files (this placement)"/>
+            <property name="boxId" type="String" label="Box name" description="Name this upload box, like proofs or photos. Boxes with different names never show each other's earlier files."/>
+            <property name="allowedExtensionsOverride" type="String" label="Allowed file types (this box)" description="Optional, like pdf,png. Narrows the profile's allowed types for this box only."/>
+            <property name="recordKey" type="String" label="Record key" description="Secret for the record, when the profile sets a Record Key Field."/>
+            <property name="nameVariables" type="String" label="File name variables"/>
+            <property name="accentColor" type="String" default="#0B5CAB" label="Accent color (hex)"/>
+            <property name="customCss" type="String" label="Custom CSS" description="Your own CSS rules for this uploader. Example: .cu { --cu-radius: 4px; --cu-bg: #f8fafc; } .cu-title { font-size: 1.4rem; }"/>
+            <property name="showDebugPanel" type="Boolean" default="false" label="Show debug panel" description="Shows the event log, a Run diagnostics button and full error details under the uploader. Leave off for visitors."/>
+            <property name="classicButton" type="Boolean" label="Show Salesforce upload button"/>
+        </targetConfig>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="label" type="String" default="Upload files" label="Title"/>
+            <property name="subtitle" type="String" label="Subtitle"/>
+            <property name="profile" type="String" label="Stash profile" description="DeveloperName of a Stash Profile. Leave blank to use the site's API name, then Default."/>
+            <property name="recordId" type="String" label="Record Id" description="Optional. Attach files to this record right away (its object must be in the profile's Allowed Objects). Leave blank to attach later with the Stash: Attach Uploads to Record action."/>
+            <property name="maxFilesOverride" type="Integer" label="Max files (this box)"/>
+            <property name="recordKey" type="String" label="Record key" description="Secret for the record, when the profile sets a Record Key Field. Pass it from the flow or the page link, for example {!Project.Upload_Key__c}. Without the right key the record is refused."/>
+            <property name="boxId" type="String" label="Box name" description="Give each upload box on a screen its own name, like proofs or photos. Boxes with different names never show each other's earlier files."/>
+            <property name="allowedExtensionsOverride" type="String" label="Allowed file types (this box)" description="Optional, like pdf,png. Narrows the profile's allowed types for this box only. Cannot add types the profile does not allow."/>
+            <property name="required" type="Boolean" default="false" label="Require a file upload" description="Blocks Next/Finish until at least one file is uploaded, and shows a red asterisk. Use Minimum files for more than one."/>
+            <property name="requiredMessage" type="String" label="Required message" description="Shown when someone tries to continue without uploading. Blank uses a default message."/>
+            <property name="minFiles" type="Integer" default="0" label="Minimum files required" description="Next is blocked until this many files are uploaded. 0 makes uploading optional."/>
+            <property name="nameVariables" type="String" label="File name variables" description="Values for {var.Key} in the profile's file name template, like Project={!ProjectName};Region=West."/>
+            <property name="accentColor" type="String" default="#0B5CAB" label="Accent color (hex)"/>
+            <property name="customCss" type="String" label="Custom CSS" description="Your own CSS rules for this uploader. Example: .cu { --cu-radius: 4px; --cu-bg: #f8fafc; } .cu-title { font-size: 1.4rem; }"/>
+            <property name="showDebugPanel" type="Boolean" default="false" label="Show debug panel" description="Shows the event log, a Run diagnostics button and full error details under the uploader. Leave off for visitors."/>
+            <property name="classicButton" type="Boolean" label="Show Salesforce upload button"/>
+            <property name="sessionToken" type="String" role="outputOnly" label="Session token" description="Pass this to the Stash: Attach Uploads to Record action."/>
+            <property name="uploadedCount" type="Integer" role="outputOnly" label="Uploaded file count"/>
+            <property name="uploadedFileNames" type="String[]" role="outputOnly" label="Uploaded file names"/>
+            <property name="uploadedDocumentIds" type="String[]" role="outputOnly" label="Uploaded document Ids"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

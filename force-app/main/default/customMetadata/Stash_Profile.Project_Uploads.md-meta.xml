@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Project Uploads</label>
+    <protected>false</protected>
+    <values>
+        <field>Allowed_Extensions__c</field>
+        <value xsi:nil="true"/>
+    </values>
+    <values>
+        <field>Allowed_Objects__c</field>
+        <value xsi:type="xsd:string">Project__c</value>
+    </values>
+    <values>
+        <field>Max_File_Size_MB__c</field>
+        <value xsi:type="xsd:double">1024</value>
+    </values>
+    <values>
+        <field>Max_Total_MB__c</field>
+        <value xsi:type="xsd:double">2048</value>
+    </values>
+    <values>
+        <field>Max_Files__c</field>
+        <value xsi:type="xsd:double">500</value>
+    </values>
+    <values>
+        <field>Name_Template__c</field>
+        <value xsi:type="xsd:string">{record.Name}_{index}_{original}</value>
+    </values>
+    <values>
+        <field>Session_Minutes__c</field>
+        <value xsi:type="xsd:double">120</value>
+    </values>
+    <values>
+        <field>Show_Previous_Files__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>Allowed_Sites__c</field>
+        <value xsi:type="xsd:string">testsite1</value>
+    </values>
+</CustomMetadata>

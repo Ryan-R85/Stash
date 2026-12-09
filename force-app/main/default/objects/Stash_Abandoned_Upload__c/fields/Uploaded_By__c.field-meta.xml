@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Uploaded_By__c</fullName>
+    <label>Uploaded By</label>
+    <description>The user who uploaded the file.</description>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Abandoned_Uploads</relationshipName>
+    <relationshipLabel>Abandoned Uploads</relationshipLabel>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

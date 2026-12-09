@@ -1,0 +1,76 @@
+# Stash
+
+Drag and drop file uploader for Salesforce. Works for guest users on Experience Cloud, on record and app pages, and inside Screen Flows. Limits, file types, target objects and file renaming are enforced on the server.
+
+## What's in it
+
+| Piece | Purpose |
+|---|---|
+| `stashUploader` (LWC) | The uploader UI. Experience pages, record/app/home pages, Screen Flow |
+| `Stash_Profile__mdt` | Admin rules: max files, max size, extensions, allowed objects, file name template |
+| `Stash_Session__c` | Server record of each upload session (internal, guests can't see it) |
+| `StashVersionTrigger` | Renames files and enforces the rules on every upload |
+| `StashController` | Creates sessions, lists and removes files |
+| `Stash: Attach Uploads to Record` | Flow action: attach a session's files to a record created later |
+| `StashSessionCleanup` | Optional nightly cleanup of expired sessions |
+
+## Profiles (per site / per object)
+
+One Stash Profile record per use case. Pick it with the component's **Stash profile** property. Blank = the site's API name, then `Default`.
+
+```
+bash scripts/new-profile.sh Project_Uploads Project__c
+bash scripts/new-profile.sh Project_Uploads Project__c 50 100 "pdf,png,jpg" "{record.Name}_{index}_{original}"
+```
+
+Arguments: name, objects (comma list), max files, max MB, extensions, name template, org alias.
+
+## Renaming files (backend variables)
+
+Set **File Name Template** on the profile. Renaming happens on the server, so visitors can't bypass it. The extension is always kept.
+
+| Token | Value |
+|---|---|
+| `{original}` | The uploaded file's name without extension |
+| `{index}` | 1, 2, 3 ... per target record (or session) |
+| `{date}` `{time}` `{datetime}` | `2026-12-07`, `142530`, `20261207-142530` |
+| `{record.Field__c}` | Any field on the target record, read server-side |
+| `{var.Key}` | A value passed from the page or flow in **File name variables**: `Key=Value;Key2=Value2` |
+
+Examples: `{record.Name}_{index}_{original}` gives `Apollo_1_scan.pdf`. `{var.Region}-{date}` gives `West-2026-12-07-1.pdf`. A template with no `{index}` or `{original}` gets `-N` added so files never collide.
+
+## Large files
+
+Stash uses Salesforce's native uploader underneath, so large files work up to Salesforce's own site limit (128 MB on the my.site.com URL, 500 MB on a custom domain). The profile's Max File Size can only lower that.
+
+## Setup
+
+1. Setup > Salesforce Files > General Settings: turn on **Allow site guest users to upload files**.
+2. Deploy: `sf project deploy start --source-dir force-app --target-org <alias>`
+3. Guest profile (Experience site > Workspaces > Administration > Pages > Go to Force.com > Public Access Settings):
+   - Apex Class Access: `StashController`, `StashAttachAction`
+   - Field-Level Security: `Content Version` > `Stash Token`: Read and Edit
+   - Flow Access: your flow, if used
+4. Create profiles with `scripts/new-profile.sh`.
+5. Add **Stash Uploader** in Experience Builder (or a record page, or a Screen Flow) and publish.
+6. Optional: schedule the cleanup: `System.schedule('Stash session cleanup', '0 0 3 * * ?', new StashSessionCleanup());`
+
+## Security notes
+
+- Limits come from custom metadata only. The browser never sets them.
+- No guest sharing rule is required. The object must be in the profile's Allowed Objects and the record must exist, but the guest is never shown the record. Anyone who knows a record Id of an allowed object can add files to it, up to the limit. Keep Allowed Objects narrow and Max Files sensible.
+- Templates can read any field on the target record, and the result is shown to the visitor as the file name. Don't put sensitive fields in a template.
+- `StashTriggerHandler.REQUIRE_TOKEN_FOR_GUESTS` rejects guest uploads that don't come through Stash. It's off by default so other guest uploads keep working.
+
+## Updates in this version
+
+- **Files are tracked in `Stash_File__c`.** Guests cannot read Salesforce Files, so the trigger records every upload (document Id, name, size, extension) and the uploader reads those records for its list, count and limits. Records are deleted with their session.
+- **Limits are per session.** Reloading the page starts a fresh count. The session is remembered for the browser tab, so a re-render keeps the file list.
+- **Show debug panel** (component checkbox, off by default) turns on the event log, Run diagnostics and full error text. Before going live also set `DEBUG_ERRORS = false` in `StashController`.
+- **Custom CSS** property: add your own rules, or override variables such as `.cu { --cu-accent: #0b5cab; --cu-radius: 12px; --cu-bg: #fff; --cu-font: inherit; }`.
+- **Permission sets:** `Stash_Guest_Access` (assign to the site's guest user: Apex classes plus Edit on `Content Version > Stash Token`) and `Stash_Admin` (for testing from the CLI).
+- Publish the Experience Cloud site after every deploy that changes Apex or the component.
+
+## Page layouts and tabs
+
+Layouts for Stash Session (with a Files related list), Stash File and Stash Profile (including Allowed Sites) are in `layouts/`. Tabs for Stash Sessions and Stash Files are in `tabs/` and shown to anyone with the `Stash_Admin` permission set. Set **Allowed Sites** on each profile to the site API name(s) that should use it.

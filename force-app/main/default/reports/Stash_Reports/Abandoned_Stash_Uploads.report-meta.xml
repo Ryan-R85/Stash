@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
+        <field>Stash_Abandoned_Upload__c.File_Name__c</field>
+    </columns>
+    <columns>
+        <field>Stash_Abandoned_Upload__c.Extension__c</field>
+    </columns>
+    <columns>
+        <field>Stash_Abandoned_Upload__c.Size_Bytes__c</field>
+    </columns>
+    <columns>
+        <field>Stash_Abandoned_Upload__c.Uploaded_At__c</field>
+    </columns>
+    <columns>
+        <field>Stash_Abandoned_Upload__c.Uploaded_By_Name__c</field>
+    </columns>
+    <columns>
+        <field>Stash_Abandoned_Upload__c.Session_Number__c</field>
+    </columns>
+    <columns>
+        <field>Stash_Abandoned_Upload__c.Session_Ended_At__c</field>
+    </columns>
+    <columns>
+        <field>Stash_Abandoned_Upload__c.Profile__c</field>
+    </columns>
+    <columns>
+        <field>Stash_Abandoned_Upload__c.Target_Record_Id__c</field>
+    </columns>
+    <columns>
+        <field>Stash_Abandoned_Upload__c.Details__c</field>
+    </columns>
+    <description>Uploads never linked to a record whose session has ended. Shows upload date and time, uploader (guest user for anonymous visitors), size, type, session and a summary. Review, attach to a record, or delete.</description>
+    <format>Tabular</format>
+    <name>Abandoned Stash Uploads</name>
+    <reportType>CustomEntity$Stash_Abandoned_Upload__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <sortColumn>Stash_Abandoned_Upload__c.Uploaded_At__c</sortColumn>
+    <sortOrder>Desc</sortOrder>
+</Report>

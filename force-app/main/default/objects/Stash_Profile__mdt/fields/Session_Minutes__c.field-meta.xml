@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Session_Minutes__c</fullName>
+    <label>Session Minutes</label>
+    <description>How long an upload token stays valid after the component loads.</description>
+    <defaultValue>120</defaultValue>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <precision>5</precision>
+    <scale>0</scale>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

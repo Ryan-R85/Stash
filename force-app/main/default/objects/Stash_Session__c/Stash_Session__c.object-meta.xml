@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Stash Session</label>
+    <pluralLabel>Stash Sessions</pluralLabel>
+    <nameField>
+        <label>Session Number</label>
+        <type>AutoNumber</type>
+        <displayFormat>CS-{00000}</displayFormat>
+        <startingNumber>1</startingNumber>
+    </nameField>
+    <description>Server-side record of one uploader session: its limits snapshot and token. Files are linked here for audit. Guests have no direct access.</description>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>Private</sharingModel>
+    <externalSharingModel>Private</externalSharingModel>
+    <enableActivities>false</enableActivities>
+    <enableReports>true</enableReports>
+    <enableHistory>false</enableHistory>
+    <enableSearch>false</enableSearch>
+    <enableBulkApi>true</enableBulkApi>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <allowInChatterGroups>false</allowInChatterGroups>
+</CustomObject>

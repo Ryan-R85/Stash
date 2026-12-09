@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Record_Key_Field__c</fullName>
+    <label>Record Key Field</label>
+    <description>Optional but recommended for public sites. API name of a text field on the target record that holds a secret key. Visitors must supply that key (the uploader's Record key setting) or the record is refused, so knowing a record Id alone is not enough.</description>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <length>80</length>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

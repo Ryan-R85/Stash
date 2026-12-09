@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Upload History</label>
+    <pluralLabel>Upload History</pluralLabel>
+    <nameField>
+        <label>History Number</label>
+        <type>AutoNumber</type>
+        <displayFormat>UH-{000000}</displayFormat>
+        <startingNumber>1</startingNumber>
+    </nameField>
+    <description>Durable record of files Stash attached to a record. Kept after the upload session is cleaned up, so the uploader can still list earlier files.</description>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>Private</sharingModel>
+    <enableActivities>false</enableActivities>
+    <enableReports>true</enableReports>
+    <enableHistory>false</enableHistory>
+    <enableSearch>false</enableSearch>
+    <enableBulkApi>true</enableBulkApi>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <allowInChatterGroups>false</allowInChatterGroups>
+</CustomObject>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Show_Previous_Files__c</fullName>
+    <label>Show Previous Files</label>
+    <description>When on, the uploader also lists files uploaded earlier (in other visits) to the same record. They never count toward the limit. Off by default: anyone who can load the page for that record can see those file names.</description>
+    <defaultValue>false</defaultValue>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <type>Checkbox</type>
+</CustomField>

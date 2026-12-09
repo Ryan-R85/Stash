@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Name_Template__c</fullName>
+    <label>File Name Template</label>
+    <description>Renames uploads on the server. Tokens: {original} {index} {date} {time} {datetime} {record.FieldApiName} {var.Key}. Blank keeps the original name. The extension is always kept.</description>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <length>255</length>
+    <required>false</required>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

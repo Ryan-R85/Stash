@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Uploaded_By__c</fullName>
+    <label>Uploaded By</label>
+    <description>The user who uploaded the file. For anonymous visitors this is the site's guest user.</description>
+    <referenceTo>User</referenceTo>
+    <relationshipName>Stash_Files_Uploaded</relationshipName>
+    <relationshipLabel>Stash Files Uploaded</relationshipLabel>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

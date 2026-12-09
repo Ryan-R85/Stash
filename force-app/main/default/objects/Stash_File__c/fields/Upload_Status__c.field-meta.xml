@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Upload_Status__c</fullName>
+    <label>Upload Status</label>
+    <description>Attached = linked to a record. Abandoned = never linked and the session has ended. In progress = session still open.</description>
+    <formula>IF(Attached__c, 'Attached', IF(Session__r.Expires_At__c &lt; NOW(), 'Abandoned', 'In progress'))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <type>Text</type>
+</CustomField>

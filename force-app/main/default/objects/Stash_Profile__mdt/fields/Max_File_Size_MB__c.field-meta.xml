@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Max_File_Size_MB__c</fullName>
+    <label>Max File Size (MB)</label>
+    <description>Per-file cap. Salesforce's own ceiling on site URLs is 128 MB (500 MB on custom domains).</description>
+    <defaultValue>100</defaultValue>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <precision>6</precision>
+    <scale>1</scale>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

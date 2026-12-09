@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Max_Total_MB__c</fullName>
+    <label>Max Total MB per Session</label>
+    <description>Total size of all files in one session. Blank = 500. Stops one visitor from filling the org's file storage.</description>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <precision>8</precision>
+    <scale>0</scale>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>
