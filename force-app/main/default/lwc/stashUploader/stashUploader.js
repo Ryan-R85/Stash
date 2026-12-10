@@ -2,6 +2,7 @@ import { LightningElement, api } from 'lwc';
 import { FlowAttributeChangeEvent } from 'lightning/flowSupport';
 import createSession from '@salesforce/apex/StashController.createSession';
 import finalizeSession from '@salesforce/apex/StashController.finalizeSession';
+import finalizeAndClose from '@salesforce/apex/StashController.finalizeAndClose';
 import getState from '@salesforce/apex/StashController.getState';
 import removeFile from '@salesforce/apex/StashController.removeFile';
 import diagnose from '@salesforce/apex/StashController.diagnose';
@@ -119,14 +120,14 @@ export default class StashUploader extends LightningElement {
     isDiagnosing = false;
     copyNote;
     notice;
-    _noticeTimer;
+    _noticeId = 0;
+    _copyId = 0;
     _knownIds = new Set();
     _firstLoad = true;
     _logId = 0;
 
     _observer;
     _scope = 'cu-i-' + Math.random().toString(36).slice(2, 9);
-    _dragTimer;
 
     async connectedCallback() {
         this._instance = this._instance || Math.random().toString(36).slice(2, 7);
@@ -152,13 +153,15 @@ export default class StashUploader extends LightningElement {
                 variables: this.nameVariables || '(none)'
             });
             const state = await createSession({
-                profile: this.profile || null,
-                recordId: this.recordId || null,
-                maxFilesOverride: Number.isNaN(override) ? null : override,
-                variables: this.nameVariables || null,
-                extensionsOverride: this.allowedExtensionsOverride || null,
-                boxId: this.boxId || null,
-                recordKey: this.recordKey || null
+                request: {
+                    profile: this.profile || null,
+                    recordId: this.recordId || null,
+                    maxFilesOverride: Number.isNaN(override) ? null : override,
+                    variables: this.nameVariables || null,
+                    extensionsOverride: this.allowedExtensionsOverride || null,
+                    boxId: this.boxId || null,
+                    recordKey: this.recordKey || null
+                }
             });
             this.applyState(state);
             this.setOutput('sessionToken', state.token);
@@ -185,8 +188,6 @@ export default class StashUploader extends LightningElement {
             this._observer.disconnect();
             this._observer = undefined;
         }
-        clearTimeout(this._dragTimer);
-        clearTimeout(this._noticeTimer);
     }
 
     // Flow calls this when the user clicks Next / Finish.
@@ -230,19 +231,20 @@ export default class StashUploader extends LightningElement {
     _saveFailed = false;
 
     async saveFilesToRecord() {
-        if (this._saving) return;
+        if (this._saving || !this.recordId || !this.files.length) return;
         this._saving = true;
         this._saveFailed = false;
         const savingVersion = this._version;
         try {
-            await finalizeSession({ token: this.state.token, closeAfter: false });
+            await finalizeSession({ token: this.state.token });
             if (savingVersion !== this._version) {
                 // The file list changed while this save was running, so the new files still need saving.
+                this._saving = false;
+                this.saveFilesToRecord();
                 return;
             }
             this._saved = true;
             this.error = undefined;
-            this.showNotice('Your files are saved. Click Next to continue.');
         } catch (e) {
             this._saveFailed = true;
             this.error = 'We could not save your files. Please click Next to try again. If it keeps failing, try again later.';
@@ -295,7 +297,7 @@ export default class StashUploader extends LightningElement {
     async handleSubmit() {
         this.isSubmitting = true;
         try {
-            const n = await finalizeSession({ token: this.state.token, closeAfter: true });
+            const n = await finalizeAndClose({ token: this.state.token });
             this.isSubmitted = true;
             this.showNotice(n ? `${n} file${n === 1 ? '' : 's'} submitted` : 'Your files are submitted');
             this.dispatchEvent(new CustomEvent('submitted', { detail: { sessionToken: this.state.token } }));
@@ -397,14 +399,15 @@ export default class StashUploader extends LightningElement {
         const types = event.dataTransfer && event.dataTransfer.types;
         if (types && Array.from(types).indexOf('Files') === -1) return;
         this.isDragging = true;
-        clearTimeout(this._dragTimer);
-        this._dragTimer = setTimeout(() => {
-            this.isDragging = false;
-        }, 150);
+    }
+
+    // Clears the highlight when the drag leaves the zone (moving between things inside it does not count).
+    handleDragLeave(event) {
+        if (event.relatedTarget && event.currentTarget.contains(event.relatedTarget)) return;
+        this.isDragging = false;
     }
 
     handleDrop() {
-        clearTimeout(this._dragTimer);
         this.isDragging = false;
     }
 
@@ -429,6 +432,8 @@ export default class StashUploader extends LightningElement {
         const count = names.length || 1;
         this.showNotice(`${count} file${count === 1 ? '' : 's'} uploaded`);
         this.dispatchEvent(new CustomEvent('uploadfinished', { detail: { files: this.files } }));
+        // Save to the record right away, so Next / Finish works on the first click.
+        this.saveFilesToRecord();
     }
 
     async handleRemove(event) {
@@ -438,6 +443,7 @@ export default class StashUploader extends LightningElement {
             await removeFile({ token: this.state.token, documentId });
             this.log('info', `Removed file ${documentId}`);
             await this.refresh();
+            this.saveFilesToRecord();
         } catch (e) {
             this.fail('Could not remove the file', e);
         }
@@ -570,11 +576,17 @@ export default class StashUploader extends LightningElement {
     }
 
     showNotice(text) {
+        // The notice fades out by itself (CSS). A new id makes the page draw it again so it fades again.
+        this._noticeId += 1;
         this.notice = text;
-        clearTimeout(this._noticeTimer);
-        this._noticeTimer = setTimeout(() => {
-            this.notice = undefined;
-        }, 4000);
+    }
+
+    get noticeItems() {
+        return this.notice ? [{ key: `n${this._noticeId}`, text: this.notice }] : [];
+    }
+
+    get copyNotes() {
+        return this.copyNote ? [{ key: `c${this._copyId}`, text: this.copyNote }] : [];
     }
 
     // Shows the real error on screen, logs it, and opens the debug panel.
@@ -673,6 +685,7 @@ export default class StashUploader extends LightningElement {
             ...[...this.debugLog].reverse().map((l) => `${l.time} [${l.level}] ${l.message} ${l.detail}`)
         ];
         const text = lines.join('\n');
+        this._copyId += 1;
         try {
             await navigator.clipboard.writeText(text);
             this.copyNote = 'Copied';
@@ -680,8 +693,5 @@ export default class StashUploader extends LightningElement {
             this.log('info', 'Clipboard write was blocked', String(e));
             this.copyNote = 'Copy blocked here. Select the text and copy it by hand.';
         }
-        setTimeout(() => {
-            this.copyNote = undefined;
-        }, 3000);
     }
 }

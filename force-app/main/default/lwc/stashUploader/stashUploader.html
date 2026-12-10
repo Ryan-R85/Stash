@@ -22,10 +22,12 @@
             </div>
         </header>
 
-        <div lwc:if={notice} class="cu-notice" role="status">
-            <lightning-icon icon-name="utility:success" size="x-small" variant="inverse" class="cu-notice-icon"></lightning-icon>
-            <span>{notice}</span>
-        </div>
+        <template for:each={noticeItems} for:item="item">
+            <div key={item.key} class="cu-notice" role="status">
+                <lightning-icon icon-name="utility:success" size="x-small" variant="inverse" class="cu-notice-icon"></lightning-icon>
+                <span>{item.text}</span>
+            </div>
+        </template>
 
         <div lwc:if={error} class="cu-error" role="alert">
             <lightning-icon icon-name="utility:warning" size="x-small" class="cu-error-icon"></lightning-icon>
@@ -37,7 +39,7 @@
         </div>
 
         <template lwc:if={state}>
-            <div class={zoneClass} ondragenter={handleDrag} ondragover={handleDrag} ondrop={handleDrop}>
+            <div class={zoneClass} ondragenter={handleDrag} ondragover={handleDrag} ondragleave={handleDragLeave} ondrop={handleDrop}>
                 <span class="cu-pulse" aria-hidden="true"></span>
                 <div class="cu-zone-body">
                     <div class="cu-zone-icon">
@@ -113,7 +115,9 @@
                         {diagnoseLabel}
                     </button>
                     <button type="button" class="cu-debug-btn" onclick={copyLog}>Copy log</button>
-                    <span lwc:if={copyNote} class="cu-debug-note">{copyNote}</span>
+                    <template for:each={copyNotes} for:item="item">
+                        <span key={item.key} class="cu-debug-note">{item.text}</span>
+                    </template>
                 </div>
 
                 <ul lwc:if={hasChecks} class="cu-checks">

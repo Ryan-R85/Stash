@@ -14,7 +14,11 @@ public without sharing class StashNaming {
     private static final Pattern VAR_TOKEN = Pattern.compile('(?i)\\{var\\.([A-Za-z0-9_]+)\\}');
     private static final Integer MAX_NAME_LENGTH = 100;
 
-    /** "Project=Acme;Region=West" -> {project: Acme, region: West} (keys lower-cased). */
+    /**
+     * "Project=Acme;Region=West" -> {project: Acme, region: West} (keys lower-cased).
+     * @param raw The variables text.
+     * @return The variables by lower case key.
+     */
     public static Map<String, String> parseVariables(String raw) {
         Map<String, String> out = new Map<String, String>();
         if (String.isBlank(raw)) {
@@ -31,7 +35,11 @@ public without sharing class StashNaming {
         return out;
     }
 
-    /** Removes characters that are unsafe in file names and caps the length. */
+    /**
+     * Removes characters that are unsafe in file names and caps the length.
+     * @param value The text to clean.
+     * @return The cleaned text.
+     */
     public static String sanitize(String value) {
         if (String.isBlank(value)) {
             return '';
@@ -43,48 +51,70 @@ public without sharing class StashNaming {
         return cleaned;
     }
 
-    /** Stage 1. Returns null when there is no template. */
+    /**
+     * Stage 1. Returns null when there is no template.
+     * @param template The profile's name template.
+     * @param recordId The target record, may be null.
+     * @param vars The {var.Key} values.
+     * @return The template with record fields and variables filled in.
+     */
     public static String resolveSessionTemplate(String template, Id recordId, Map<String, String> vars) {
         if (String.isBlank(template)) {
             return null;
         }
         String out = replaceTokens(template, VAR_TOKEN, vars);
-
-        Map<String, String> recordValues = new Map<String, String>();
-        if (recordId != null) {
-            Schema.DescribeSObjectResult describe = recordId.getSObjectType().getDescribe();
-            Map<String, Schema.SObjectField> fieldMap = describe.fields.getMap();
-            Set<String> wanted = new Set<String>();
-            Matcher m = RECORD_TOKEN.matcher(out);
-            while (m.find()) {
-                String field = m.group(1).toLowerCase();
-                if (fieldMap.containsKey(field)) {
-                    wanted.add(field);
-                }
-            }
-            if (!wanted.isEmpty()) {
-                String soql = 'SELECT ' + String.join(new List<String>(wanted), ',')
-                    + ' FROM ' + describe.getName() + ' WHERE Id = :rid LIMIT 1';
-                List<SObject> rows = Database.queryWithBinds(
-                    soql, new Map<String, Object>{ 'rid' => recordId }, AccessLevel.SYSTEM_MODE
-                );
-                for (SObject row : rows) {
-                    for (String field : wanted) {
-                        Object value = row.get(field);
-                        recordValues.put(field, value == null ? '' : sanitize(String.valueOf(value)));
-                    }
-                }
-            }
-        }
-        out = replaceTokens(out, RECORD_TOKEN, recordValues);
+        out = replaceTokens(out, RECORD_TOKEN, recordValues(out, recordId));
         return out.length() > 255 ? out.substring(0, 255) : out;
     }
 
-    /** Stage 2. Returns the new Title (no extension). */
-    public static String fileTitle(String template, String original, Integer index, Datetime now) {
+    private static Map<String, String> recordValues(String template, Id recordId) {
+        Map<String, String> recordValues = new Map<String, String>();
+        if (recordId == null) {
+            return recordValues;
+        }
+        Schema.DescribeSObjectResult describe = recordId.getSObjectType().getDescribe();
+        Set<String> wanted = wantedFields(template, describe.fields.getMap());
+        if (wanted.isEmpty()) {
+            return recordValues;
+        }
+        String soql = 'SELECT ' + String.join(new List<String>(wanted), ',')
+            + ' FROM ' + describe.getName() + ' WHERE Id = :rid LIMIT 1';
+        List<SObject> rows = Database.queryWithBinds(
+            soql, new Map<String, Object>{ 'rid' => recordId }, AccessLevel.SYSTEM_MODE
+        );
+        for (SObject row : rows) {
+            for (String field : wanted) {
+                Object value = row.get(field);
+                recordValues.put(field, value == null ? '' : sanitize(String.valueOf(value)));
+            }
+        }
+        return recordValues;
+    }
+
+    private static Set<String> wantedFields(String template, Map<String, Schema.SObjectField> fieldMap) {
+        Set<String> wanted = new Set<String>();
+        Matcher m = RECORD_TOKEN.matcher(template);
+        while (m.find()) {
+            String field = m.group(1).toLowerCase();
+            if (fieldMap.containsKey(field)) {
+                wanted.add(field);
+            }
+        }
+        return wanted;
+    }
+
+    /**
+     * Stage 2. Returns the new Title (no extension).
+     * @param template The session's name template.
+     * @param original The visitor's file name.
+     * @param index Position of the file in the session.
+     * @return The cleaned title.
+     */
+    public static String fileTitle(String template, String original, Integer index) {
         if (String.isBlank(template)) {
             return original;
         }
+        Datetime now = Datetime.now();
         Boolean unique = template.contains('{original}') || template.contains('{index}');
         String title = template
             .replace('{original}', original == null ? '' : original)
@@ -102,6 +132,13 @@ public without sharing class StashNaming {
         return unique ? title : sanitize(title + '-' + index);
     }
 
+    /**
+     * Replaces each token with its value, or nothing when the value is missing.
+     * @param input The text.
+     * @param p The token pattern.
+     * @param values The values by lower case key.
+     * @return The filled text.
+     */
     private static String replaceTokens(String input, Pattern p, Map<String, String> values) {
         Matcher m = p.matcher(input);
         String result = '';
