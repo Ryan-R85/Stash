@@ -196,7 +196,9 @@ export default class StashUploader extends LightningElement {
         if (!this.state) {
             return { isValid: false, errorMessage: this.error || 'The uploader is still loading.' };
         }
-        if (this.files.length < min) {
+        // Files saved on an earlier visit count too. If the flow re-creates this component after the files
+        // were saved, the visitor has already met the requirement.
+        if (this.files.length + this.previousFiles.length < min) {
             const msg = this.requiredMessage && String(this.requiredMessage).trim();
             this.showRequiredError = true;
             return {
