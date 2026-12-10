@@ -1,5 +1,10 @@
 @IsTest
 private class StashTests {
+    /** Builds a well-formed 18 character Id string that points at no real record. */
+    private static String fakeId(String prefix, Integer n) {
+        return prefix + String.valueOf(n).leftPad(12, '0') + 'AAA';
+    }
+
 
     private static Stash_Session__c session(Integer maxFiles, String extensions, Datetime expires, String template, Id target) {
         Stash_Session__c s = new Stash_Session__c(
@@ -298,12 +303,12 @@ private class StashTests {
         String missing;
         String disallowed;
         try {
-            StashController.createSession('Default', '001000000000000AAA', null, null, null, null, null);
+            StashController.createSession('Default', fakeId('001', 0), null, null, null, null, null);
         } catch (AuraHandledException e) {
             missing = e.getMessage();
         }
         try {
-            StashController.createSession('Default', '003000000000000AAA', null, null, null, null, null);
+            StashController.createSession('Default', fakeId('003', 0), null, null, null, null, null);
         } catch (AuraHandledException e) {
             disallowed = e.getMessage();
         }
@@ -313,7 +318,7 @@ private class StashTests {
 
     @IsTest
     static void diagnoseReportsChecks() {
-        StashController.DEBUG_ERRORS = true;
+        StashController.debugErrors = true;
         Stash_Session__c s = liveSession(3);
         List<StashController.Check> checks = StashController.diagnose(s.Token__c, 'Default', null);
         Set<String> names = new Set<String>();
@@ -403,7 +408,7 @@ private class StashTests {
 
     @IsTest
     static void debugAndGuestSettingsAreSafeByDefault() {
-        Assert.isFalse(StashController.DEBUG_ERRORS, 'debug output must be off');
+        Assert.isFalse(StashController.debugErrors, 'debug output must be off');
         // REQUIRE_TOKEN_FOR_GUESTS is false while Stash Lite shares this org; Stash Lite enforces its own tickets.
     }
 
@@ -678,9 +683,9 @@ private class StashTests {
         Stash_Session__c clashB = session(3, null, Datetime.now().addDays(-3), null, null);
         // Two files claiming the same document id in one batch cannot be saved, so their sessions must stay.
         insert new List<Stash_File__c>{
-            new Stash_File__c(Session__c = good.Id, Document_Id__c = '069000000000002AAA', File_Name__c = 'good.pdf', Attached__c = false),
-            new Stash_File__c(Session__c = clashA.Id, Document_Id__c = '069000000000001AAA', File_Name__c = 'one.pdf', Attached__c = false),
-            new Stash_File__c(Session__c = clashB.Id, Document_Id__c = '069000000000001AAA', File_Name__c = 'two.pdf', Attached__c = false)
+            new Stash_File__c(Session__c = good.Id, Document_Id__c = fakeId('069', 2), File_Name__c = 'good.pdf', Attached__c = false),
+            new Stash_File__c(Session__c = clashA.Id, Document_Id__c = fakeId('069', 1), File_Name__c = 'one.pdf', Attached__c = false),
+            new Stash_File__c(Session__c = clashB.Id, Document_Id__c = fakeId('069', 1), File_Name__c = 'two.pdf', Attached__c = false)
         };
 
         Integer deleted = StashSessionCleanup.cleanExpired();

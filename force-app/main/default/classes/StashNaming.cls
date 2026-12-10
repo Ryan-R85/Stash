@@ -68,9 +68,9 @@ public without sharing class StashNaming {
                 List<SObject> rows = Database.queryWithBinds(
                     soql, new Map<String, Object>{ 'rid' => recordId }, AccessLevel.SYSTEM_MODE
                 );
-                if (!rows.isEmpty()) {
+                for (SObject row : rows) {
                     for (String field : wanted) {
-                        Object value = rows[0].get(field);
+                        Object value = row.get(field);
                         recordValues.put(field, value == null ? '' : sanitize(String.valueOf(value)));
                     }
                 }

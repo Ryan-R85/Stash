@@ -22,7 +22,7 @@ public without sharing class StashController {
      * stack trace to the browser, and the diagnose() method answers. Both are visible to anyone who can
      * call this class, guests included. Turn on only while setting up, then turn off again.
      */
-    @TestVisible private static Boolean DEBUG_ERRORS = false;
+    @TestVisible private static Boolean debugErrors = false;
 
     public class Check {
         @AuraEnabled public String name;
@@ -238,7 +238,7 @@ public without sharing class StashController {
      */
     @AuraEnabled
     public static List<Check> diagnose(String token, String profile, String recordId) {
-        if (!DEBUG_ERRORS) {
+        if (!debugErrors) {
             throw fail('Diagnostics are turned off.');
         }
         List<Check> out = new List<Check>();
@@ -553,7 +553,7 @@ public without sharing class StashController {
     }
 
     private static AuraHandledException debugFail(String friendly, Exception e) {
-        if (!DEBUG_ERRORS) {
+        if (!debugErrors) {
             return fail(friendly);
         }
         String stack = String.isBlank(e.getStackTraceString()) ? '' : ' | ' + e.getStackTraceString().replace('\n', ' > ');

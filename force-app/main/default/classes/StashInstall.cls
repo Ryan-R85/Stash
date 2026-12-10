@@ -1,8 +1,12 @@
 /** Runs after Stash is installed or upgraded as a package: schedules the nightly cleanup job once. */
-global class StashInstall implements InstallHandler {
+global class StashInstall implements InstallHandler { // NOPMD - InstallHandler requires global
 
     @TestVisible private static final String JOB_NAME = 'Stash session cleanup';
 
+    /**
+     * Called by Salesforce after install or upgrade.
+     * @param context The install details (unused).
+     */
     global void onInstall(InstallContext context) {
         scheduleCleanup();
     }
@@ -15,7 +19,7 @@ global class StashInstall implements InstallHandler {
             }
         } catch (Exception e) {
             // Never fail an install over the job. An admin can schedule StashSessionCleanup in Setup.
-            System.debug(LoggingLevel.WARN, 'Stash cleanup job not scheduled: ' + e.getMessage());
+            System.debug(LoggingLevel.WARN, 'Stash cleanup job not scheduled: ' + e.getMessage()); // NOPMD - install must not fail
         }
     }
 }

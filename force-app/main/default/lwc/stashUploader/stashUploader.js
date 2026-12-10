@@ -52,8 +52,8 @@ function describeError(e) {
     if (!parts.length) {
         try {
             parts.push(JSON.stringify(e));
-        } catch (ignore) {
-            parts.push(String(e));
+        } catch (err) {
+            parts.push(String(e) + ' (' + String(err) + ')');
         }
     }
     return parts.join(' | ');
@@ -140,7 +140,7 @@ export default class StashUploader extends LightningElement {
                     this.log('info', 'Reconnected to the existing session');
                     return;
                 } catch (e) {
-                    this.log('info', 'Earlier session could not be reloaded. Starting a new one.');
+                    this.log('info', 'Earlier session could not be reloaded. Starting a new one.', String(e));
                 }
             }
             const override = Number.parseInt(this.maxFilesOverride, 10);
@@ -498,12 +498,14 @@ export default class StashUploader extends LightningElement {
             .replace(/<\/?style[^>]*>/gi, '')
             .replace(/@import[^;]*;?/gi, '')
             // Nothing may load from, or call out to, another address, and no script-style hooks.
-            .replace(/url\(\s*['\"]?\s*(?!data:image\/)[^)]*\)/gi, 'none')
+            .replace(/url\(\s*['"]?\s*(?!data:image\/)[^)]*\)/gi, 'none')
             .replace(/expression\s*\(|javascript:|-moz-binding|behavior\s*:/gi, '')
             .trim();
         if (host.dataset.applied === css) return;
         host.dataset.applied = css;
-        host.innerHTML = '';
+        while (host.firstChild) {
+            host.removeChild(host.firstChild);
+        }
         if (css) {
             const style = document.createElement('style');
             style.textContent = this.scopeCss(css);
@@ -570,7 +572,6 @@ export default class StashUploader extends LightningElement {
     showNotice(text) {
         this.notice = text;
         clearTimeout(this._noticeTimer);
-        // eslint-disable-next-line @lwc/lwc/no-async-operation
         this._noticeTimer = setTimeout(() => {
             this.notice = undefined;
         }, 4000);
@@ -602,7 +603,6 @@ export default class StashUploader extends LightningElement {
             rowClass: `cu-log cu-log-${level}`
         };
         if (this.showDebug) {
-            // eslint-disable-next-line no-console
             console.log(`[Stash ${level}] ${message}`, detail);
         }
         this.debugLog = [entry, ...this.debugLog].slice(0, MAX_LOG);
@@ -677,9 +677,9 @@ export default class StashUploader extends LightningElement {
             await navigator.clipboard.writeText(text);
             this.copyNote = 'Copied';
         } catch (e) {
+            this.log('info', 'Clipboard write was blocked', String(e));
             this.copyNote = 'Copy blocked here. Select the text and copy it by hand.';
         }
-        // eslint-disable-next-line @lwc/lwc/no-async-operation
         setTimeout(() => {
             this.copyNote = undefined;
         }, 3000);

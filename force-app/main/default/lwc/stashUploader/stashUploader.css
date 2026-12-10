@@ -58,7 +58,6 @@
     background: linear-gradient(145deg, var(--cu-accent), color-mix(in srgb, var(--cu-accent) 70%, #000000));
     box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--cu-accent) 70%, transparent);
     --slds-c-icon-color-foreground-default: #ffffff;
-    --sds-c-icon-color-foreground-default: #ffffff;
 }
 
 .cu-head-text {
@@ -154,7 +153,6 @@
 .cu-error-icon {
     flex: none;
     --slds-c-icon-color-foreground-default: #b42318;
-    --sds-c-icon-color-foreground-default: #b42318;
 }
 
 .cu-loading {
@@ -264,7 +262,6 @@
     box-shadow: 0 2px 6px rgba(16, 24, 40, 0.14), 0 0 0 6px color-mix(in srgb, var(--cu-accent) 9%, transparent);
     animation: cu-float 3.2s ease-in-out infinite;
     --slds-c-icon-color-foreground-default: var(--cu-accent);
-    --sds-c-icon-color-foreground-default: var(--cu-accent);
 }
 
 .cu-zone-drag .cu-zone-icon,
@@ -533,14 +530,12 @@
 
 .cu-remove {
     --slds-c-icon-color-foreground-default: #98a2b3;
-    --sds-c-icon-color-foreground-default: #98a2b3;
 }
 
 .cu-remove:hover,
 .cu-remove:focus-visible {
     background: #fef3f2;
     --slds-c-icon-color-foreground-default: #d92d20;
-    --sds-c-icon-color-foreground-default: #d92d20;
 }
 
 @media (max-width: 480px) {

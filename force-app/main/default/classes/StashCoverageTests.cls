@@ -4,6 +4,11 @@
  */
 @IsTest
 private class StashCoverageTests {
+    /** Builds a well-formed 18 character Id string that points at no real record. */
+    private static String fakeId(String prefix, Integer n) {
+        return prefix + String.valueOf(n).leftPad(12, '0') + 'AAA';
+    }
+
 
     private static Stash_Session__c makeSession(Datetime expires, Boolean closed, String target) {
         Stash_Session__c s = new Stash_Session__c(
@@ -107,12 +112,12 @@ private class StashCoverageTests {
         Stash_Session__c closed = makeSession(Datetime.now().addHours(1), true, null);
         Stash_Session__c expired = makeSession(Datetime.now().addHours(-1), false, null);
         List<List<String>> bad = new List<List<String>>{
-            new List<String>{ '', '069000000000001AAA' },
+            new List<String>{ '', fakeId('069', 1) },
             new List<String>{ live.Token__c, '' },
-            new List<String>{ 'unknown-token', '069000000000001AAA' },
-            new List<String>{ closed.Token__c, '069000000000001AAA' },
-            new List<String>{ expired.Token__c, '069000000000001AAA' },
-            new List<String>{ live.Token__c, '069000000000001AAA' }
+            new List<String>{ 'unknown-token', fakeId('069', 1) },
+            new List<String>{ closed.Token__c, fakeId('069', 1) },
+            new List<String>{ expired.Token__c, fakeId('069', 1) },
+            new List<String>{ live.Token__c, fakeId('069', 1) }
         };
         for (List<String> pair : bad) {
             try {
@@ -142,7 +147,7 @@ private class StashCoverageTests {
         insert as system new Stash_File__c(
             Session__c = s.Id, Document_Id__c = 'notanid', File_Name__c = 'x.pdf', Attached__c = false
         );
-        StashController.DEBUG_ERRORS = true;
+        StashController.debugErrors = true;
         try {
             StashController.removeFile(s.Token__c, 'notanid');
             Assert.fail('expected an error');
@@ -184,7 +189,7 @@ private class StashCoverageTests {
 
     @IsTest
     static void diagnoseReportsTargetSessionAndFiles() {
-        StashController.DEBUG_ERRORS = true;
+        StashController.debugErrors = true;
         StashController.profileOverride = accountProfile();
         Account a = new Account(Name = 'Acme');
         insert a;
@@ -196,7 +201,7 @@ private class StashCoverageTests {
         Assert.isTrue(good.get('Session').ok);
         Assert.isTrue(good.get('Files found for this session').ok);
 
-        Map<String, StashController.Check> badTarget = byName(StashController.diagnose(s.Token__c, 'Default', '003000000000000AAA'));
+        Map<String, StashController.Check> badTarget = byName(StashController.diagnose(s.Token__c, 'Default', fakeId('003', 0)));
         Assert.isFalse(badTarget.get('Target record').ok);
 
         Map<String, StashController.Check> unknown = byName(StashController.diagnose('unknown-token', 'Default', null));
@@ -208,7 +213,7 @@ private class StashCoverageTests {
 
     @IsTest
     static void diagnoseReportsAProfileThatDoesNotExist() {
-        StashController.DEBUG_ERRORS = true;
+        StashController.debugErrors = true;
         Map<String, StashController.Check> checks = byName(StashController.diagnose(null, 'Nope_Not_Real', null));
         Assert.isFalse(checks.get('Profile').ok);
     }

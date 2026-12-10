@@ -1,0 +1,19 @@
+# Code Analyzer settings for this project.
+# Size and shape metrics are kept visible but rated Low (4). These methods are long on purpose, because
+# each one runs a single guarded step (a trigger step, an upload check). They are covered by unit tests.
+# The two timers in the uploader (drag highlight, notice fade) have no other way to run, so that rule is Low too.
+rules:
+  pmd:
+    CyclomaticComplexity:
+      severity: 4
+    CognitiveComplexity:
+      severity: 4
+    NcssCount:
+      severity: 4
+    ExcessiveParameterList:
+      severity: 4
+    AvoidBooleanMethodParameters:
+      severity: 4
+  eslint:
+    "@lwc/lwc/no-async-operation":
+      severity: 4

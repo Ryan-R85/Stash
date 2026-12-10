@@ -39,6 +39,17 @@ public without sharing class StashTriggerHandler {
         }
     }
 
+    /**
+     * Trigger entry point. Keeps the trigger file free of logic.
+     */
+    public static void run() {
+        if (Trigger.isBefore) {
+            beforeInsert(Trigger.new);
+        } else {
+            afterInsert(Trigger.new);
+        }
+    }
+
     public static void beforeInsert(List<ContentVersion> rows) {
         Set<String> tokens = tokensOf(rows);
         if (tokens.isEmpty()) {

@@ -66,7 +66,7 @@ Stash uses Salesforce's native uploader underneath, so large files work up to Sa
 
 - **Files are tracked in `Stash_File__c`.** Guests cannot read Salesforce Files, so the trigger records every upload (document Id, name, size, extension) and the uploader reads those records for its list, count and limits. Records are deleted with their session.
 - **Limits are per session.** Reloading the page starts a fresh count. The session is remembered for the browser tab, so a re-render keeps the file list.
-- **Show debug panel** (component checkbox, off by default) turns on the event log, Run diagnostics and full error text. Before going live also set `DEBUG_ERRORS = false` in `StashController`.
+- **Show debug panel** (component checkbox, off by default) turns on the event log, Run diagnostics and full error text. Before going live also set `debugErrors = false` in `StashController`.
 - **Custom CSS** property: add your own rules, or override variables such as `.cu { --cu-accent: #0b5cab; --cu-radius: 12px; --cu-bg: #fff; --cu-font: inherit; }`.
 - **Permission sets:** `Stash_Guest_Access` (assign to the site's guest user: Apex classes plus Edit on `Content Version > Stash Token`) and `Stash_Admin` (for testing from the CLI).
 - Publish the Experience Cloud site after every deploy that changes Apex or the component.
