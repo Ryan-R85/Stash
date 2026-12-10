@@ -713,4 +713,8 @@ private class StashTests {
         Assert.areEqual(1, second.previousFiles.size(), 'the earlier file is still listed');
         Assert.areEqual(0, second.files.size());
     }
+
+    @IsTest static void filesWithoutALiteTicketAreNotTreatedAsLite() {
+        System.assertEquals(false, StashTriggerHandler.hasLiteTicket(new ContentVersion(Title = 'x')));
+    }
 }

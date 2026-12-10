@@ -98,25 +98,6 @@
                 </div>
             </template>
             <p lwc:else class="cu-empty">No new files yet. Anything you upload will appear here.</p>
-
-            <template lwc:if={hasPrevious}>
-                <div class="cu-summary cu-summary-prev">
-                    <span class="cu-summary-title">Previously uploaded</span>
-                    <span class="cu-summary-meta">{previousSummary}</span>
-                </div>
-                <ul class="cu-list">
-                    <template for:each={previousFiles} for:item="file">
-                        <li key={file.documentId} class="cu-file cu-file-prev">
-                            <span class={file.badgeClass}>{file.badgeText}</span>
-                            <span class="cu-file-main">
-                                <span class="cu-file-name" title={file.name}>{file.name}</span>
-                                <span class="cu-file-meta">{file.sizeLabel}</span>
-                            </span>
-                            <span class="cu-earlier">Earlier</span>
-                        </li>
-                    </template>
-                </ul>
-            </template>
         </template>
 
         <div lwc:if={showDebug} class="cu-debug">

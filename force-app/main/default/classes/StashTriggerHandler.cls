@@ -25,6 +25,20 @@ public without sharing class StashTriggerHandler {
      */
     @TestVisible private static final Boolean REQUIRE_TOKEN_FOR_GUESTS = true;
 
+    /**
+     * True when the file carries a Stash Lite ticket. Stash Lite's own trigger checks that ticket and
+     * refuses the file if it is not valid, so Stash leaves those files alone. The field is read by
+     * name, so Stash installs and runs with or without Stash Lite in the org.
+     */
+    @TestVisible
+    private static Boolean hasLiteTicket(ContentVersion cv) {
+        try {
+            return String.isNotBlank((String) cv.get('Stash_Lite_fileupload__c'));
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     public static void beforeInsert(List<ContentVersion> rows) {
         Set<String> tokens = tokensOf(rows);
         if (tokens.isEmpty()) {
@@ -61,7 +75,7 @@ public without sharing class StashTriggerHandler {
         for (ContentVersion cv : inserted) {
             if (String.isNotBlank(cv.Stash_Token_fileupload__c)) {
                 tokens.add(cv.Stash_Token_fileupload__c);
-            } else if (isGuest && REQUIRE_TOKEN_FOR_GUESTS) {
+            } else if (isGuest && REQUIRE_TOKEN_FOR_GUESTS && !hasLiteTicket(cv)) {
                 cv.addError('File uploads must use the Stash uploader.');
             }
         }

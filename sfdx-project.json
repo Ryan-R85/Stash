@@ -1,6 +1,18 @@
 {
-  "packageDirectories": [{ "path": "force-app", "default": true }],
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true,
+      "package": "Stash",
+      "versionName": "Stash 1.0",
+      "versionNumber": "1.0.0.NEXT",
+      "versionDescription": "Guest file uploader with sessions, history and nightly cleanup.",
+      "postInstallScript": "StashInstall"
+    }
+  ],
+  "name": "Stash",
   "namespace": "",
   "sfdcLoginUrl": "https://login.salesforce.com",
-  "sourceApiVersion": "67.0"
+  "sourceApiVersion": "67.0",
+  "packageAliases": {}
 }
