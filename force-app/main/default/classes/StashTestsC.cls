@@ -257,4 +257,12 @@ private class StashTestsC {
 
         }
     }
+
+    @IsTest static void filesWithoutAnImprovedMarkerAreNotTreatedAsImproved() {
+        System.runAs(new User(Id = UserInfo.getUserId())) {
+            System.assertEquals(false, StashTriggerHandler.hasImprovedMarker(new ContentVersion(Title = 'x')));
+            System.assertEquals(true, StashTriggerHandler.hasImprovedMarker(
+                new ContentVersion(Title = 'x', ReasonForChange = 'Stash Improved upload')));
+        }
+    }
 }

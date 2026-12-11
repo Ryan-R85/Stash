@@ -7,6 +7,7 @@ public without sharing class StashProfiles {
     private static final String CANNOT_ACCEPT = 'This record cannot accept uploads.';
 
     @TestVisible private static Stash_Profile__mdt profileOverride;
+    @TestVisible private static String siteOverride;
 
     /**
      * Loads one profile by its DeveloperName.
@@ -65,7 +66,7 @@ public without sharing class StashProfiles {
      */
     public static void requireSite(Stash_Profile__mdt p) {
         List<String> sites = StashUtil.parseList(p.Allowed_Sites__c);
-        String current = Site.getName();
+        String current = siteOverride == null ? Site.getName() : siteOverride;
         if (!sites.isEmpty() && current != null && !sites.contains(current.toLowerCase())) {
             throw StashUtil.fail('Uploads are not configured for this site.');
         }

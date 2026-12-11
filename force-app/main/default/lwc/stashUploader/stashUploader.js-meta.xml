@@ -41,7 +41,7 @@
             <property name="showDebugPanel" type="Boolean" default="false" label="Show debug panel" description="Shows the event log, a Run diagnostics button and full error details under the uploader. Leave off for visitors."/>
             <property name="classicButton" type="Boolean" label="Show Salesforce upload button"/>
         </targetConfig>
-        <targetConfig targets="lightning__FlowScreen">
+        <targetConfig targets="lightning__FlowScreen" configurationEditor="c-stash-uploader-c-p-e">
             <property name="label" type="String" default="Upload files" label="Title"/>
             <property name="subtitle" type="String" label="Subtitle"/>
             <property name="profile" type="String" label="Stash profile" description="DeveloperName of a Stash Profile. Leave blank to use the site's API name, then Default."/>

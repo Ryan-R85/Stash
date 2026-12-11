@@ -1,0 +1,43 @@
+<template>
+    <c-fsc_flow-banner banner-color="#4C6E96" banner-label="Set Basic Configuration" banner-info={basicHelp}>
+    </c-fsc_flow-banner>
+    <template for:each={basicFields} for:item="f">
+        <div key={f.name}>
+            <template if:true={f.isCheckbox}>
+                <c-fsc_flow-checkbox name={f.name} label={f.label} checked={f.checked} field-level-help={f.help}
+                    oncheckboxchanged={handleCheckboxChange}></c-fsc_flow-checkbox>
+            </template>
+            <template if:true={f.isText}>
+                <c-fsc_flow-combobox name={f.name} label={f.label} value={f.value} field-level-help={f.help}
+                    builder-context-filter-type={f.filterType} builder-context={builderContext}
+                    automatic-output-variable={automaticOutputVariables}
+                    onvaluechanged={handleComboboxChange}></c-fsc_flow-combobox>
+            </template>
+            <template if:true={f.isNumber}>
+                <lightning-input type="number" name={f.name} label={f.label} value={f.value}
+                    field-level-help={f.help} min="0" onchange={handleNumberChange}></lightning-input>
+            </template>
+        </div>
+    </template>
+
+    <c-fsc_flow-banner banner-color="#4C6E96" banner-label="Advanced Features" banner-info={advancedHelp}>
+    </c-fsc_flow-banner>
+    <template for:each={advancedFields} for:item="f">
+        <div key={f.name}>
+            <template if:true={f.isCheckbox}>
+                <c-fsc_flow-checkbox name={f.name} label={f.label} checked={f.checked} field-level-help={f.help}
+                    oncheckboxchanged={handleCheckboxChange}></c-fsc_flow-checkbox>
+            </template>
+            <template if:true={f.isText}>
+                <c-fsc_flow-combobox name={f.name} label={f.label} value={f.value} field-level-help={f.help}
+                    builder-context-filter-type={f.filterType} builder-context={builderContext}
+                    automatic-output-variable={automaticOutputVariables}
+                    onvaluechanged={handleComboboxChange}></c-fsc_flow-combobox>
+            </template>
+            <template if:true={f.isNumber}>
+                <lightning-input type="number" name={f.name} label={f.label} value={f.value}
+                    field-level-help={f.help} min="0" onchange={handleNumberChange}></lightning-input>
+            </template>
+        </div>
+    </template>
+</template>

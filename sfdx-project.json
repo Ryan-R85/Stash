@@ -8,6 +8,9 @@
       "versionNumber": "1.0.0.NEXT",
       "versionDescription": "Guest file uploader with sessions, history and nightly cleanup.",
       "postInstallScript": "StashInstall"
+    },
+    {
+      "path": "vendor"
     }
   ],
   "name": "Stash",

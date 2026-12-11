@@ -15,6 +15,9 @@ public without sharing class StashTriggerHandler {
      */
     @TestVisible private static final Boolean REQUIRE_TOKEN_FOR_GUESTS = true;
 
+    /** What Stash Improved writes in ContentVersion.ReasonForChange on every file it creates. */
+    @TestVisible private static final String IMPROVED_MARKER = 'Stash Improved upload';
+
     // True when the file carries a Stash Lite ticket. Stash Lite's own trigger checks that ticket and
     // refuses the file if it is not valid, so Stash leaves those files alone. The field is read by
     // name, so Stash installs and runs with or without Stash Lite in the org.
@@ -22,6 +25,18 @@ public without sharing class StashTriggerHandler {
     private static Boolean hasLiteTicket(ContentVersion cv) {
         try {
             return String.isNotBlank((String) cv.get('Stash_Lite_fileupload__c'));
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    // True when the file carries the Stash Improved marker (set in ReasonForChange). Stash Improved is
+    // an open uploader that has no Stash token, so the guest guard lets its files through. Read by name,
+    // so Stash installs and runs with or without Stash Improved in the org.
+    @TestVisible
+    private static Boolean hasImprovedMarker(ContentVersion cv) {
+        try {
+            return IMPROVED_MARKER == (String) cv.get('ReasonForChange');
         } catch (Exception e) {
             return false;
         }
@@ -90,7 +105,7 @@ public without sharing class StashTriggerHandler {
         for (ContentVersion cv : inserted) {
             if (String.isNotBlank(cv.Stash_Token_fileupload__c)) {
                 tokens.add(cv.Stash_Token_fileupload__c);
-            } else if (isGuest && REQUIRE_TOKEN_FOR_GUESTS && !hasLiteTicket(cv)) {
+            } else if (isGuest && REQUIRE_TOKEN_FOR_GUESTS && !hasLiteTicket(cv) && !hasImprovedMarker(cv)) {
                 cv.addError('File uploads must use the Stash uploader.');
             }
         }
