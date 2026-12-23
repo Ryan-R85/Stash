@@ -20,9 +20,9 @@ import {
     getDataType,
     removeFormatting,
     flowComboboxDefaults
-} from 'c/fsc_flowComboboxUtils';
+} from 'c/stashFlowComboboxUtils';
 const Placeholder_Text = 'Manual reference allowed';
-import getObjectFields from '@salesforce/apex/StashImprovedFieldList.getObjectFields';    // Requires FlowActionsBasePack v3.17 or later
+import getObjectFields from '@salesforce/apex/StashFieldList.getObjectFields';
 
 // TODO: Handle outputs from Filter and Transform
 /*  Filter Notes (Eric Smith)

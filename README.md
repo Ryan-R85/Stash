@@ -19,9 +19,11 @@ Drag and drop file uploader for Salesforce. Works for guest users on Experience 
 One Stash Profile record per use case. Pick it with the component's **Stash profile** property. Blank = the site's API name, then `Default`.
 
 ```
-bash scripts/new-profile.sh Project_Uploads Project__c
-bash scripts/new-profile.sh Project_Uploads Project__c 50 100 "pdf,png,jpg" "{record.Name}_{index}_{original}"
+bash scripts/new-profile.sh Case_Uploads Case
+bash scripts/new-profile.sh Case_Uploads Case 50 100 "pdf,png,jpg" "{record.Name}_{index}_{original}"
 ```
+
+`Project_Uploads` and `Project_User_Story_Uploads` are listed in `.forceignore`, so the CLI skips them. Use another name, or remove them from that file.
 
 Arguments: name, objects (comma list), max files, max MB, extensions, name template, org alias.
 
@@ -46,21 +48,25 @@ Stash uses Salesforce's native uploader underneath, so large files work up to Sa
 ## Setup
 
 1. Setup > Salesforce Files > General Settings: turn on **Allow site guest users to upload files**.
-2. Deploy: `sf project deploy start --source-dir force-app --target-org <alias>`
+2. Deploy: `sf project deploy start --source-dir force-app --target-org <alias>`. Or use the install link, with no CLI (see **Installer**).
 3. Guest profile (Experience site > Workspaces > Administration > Pages > Go to Force.com > Public Access Settings):
    - Apex Class Access: `StashController`, `StashAttachAction`
    - Field-Level Security: `Content Version` > `Stash Token`: Read and Edit
    - Flow Access: your flow, if used
 4. Create profiles with `scripts/new-profile.sh`.
-5. Add **Stash Uploader** in Experience Builder (or a record page, or a Screen Flow) and publish.
-6. Optional: schedule the cleanup: `System.schedule('Stash session cleanup', '0 0 3 * * ?', new StashSessionCleanup());`
+5. Add **Stash Uploader** in Experience Builder (or a record page, or a Screen Flow) and publish. On a record page, first add the object to the profile's **Allowed Objects**. The Default profile allows none, so it shows "This record cannot accept uploads."
+6. Schedule the nightly cleanup: Setup > Apex Classes > Schedule Apex, pick `StashSessionCleanup`, daily at 3 AM. Or run `System.schedule('Stash session cleanup', '0 0 3 * * ?', new StashSessionCleanup());`
+
+## Installer (no CLI for the person installing)
+
+Open `Stash-Installer.html` from the Stash-Installer releases, choose production or sandbox, log in, and click Install.
 
 ## Security notes
 
 - Limits come from custom metadata only. The browser never sets them.
 - No guest sharing rule is required. The object must be in the profile's Allowed Objects and the record must exist, but the guest is never shown the record. Anyone who knows a record Id of an allowed object can add files to it, up to the limit. Keep Allowed Objects narrow and Max Files sensible.
 - Templates can read any field on the target record, and the result is shown to the visitor as the file name. Don't put sensitive fields in a template.
-- `StashTriggerHandler.REQUIRE_TOKEN_FOR_GUESTS` rejects guest uploads that don't come through Stash. It's off by default so other guest uploads keep working.
+- `StashTriggerHandler.REQUIRE_TOKEN_FOR_GUESTS` rejects guest uploads that don't come through Stash. It's on by default, so other guest uploads in the org (Flows, OmniStudio and so on) are refused once Stash is deployed. Set it to `false` first if any must keep working. Files with a Stash Lite ticket are let through.
 
 ## Updates in this version
 

@@ -6,11 +6,7 @@
       "package": "Stash",
       "versionName": "Stash 1.0",
       "versionNumber": "1.0.0.NEXT",
-      "versionDescription": "Guest file uploader with sessions, history and nightly cleanup.",
-      "postInstallScript": "StashInstall"
-    },
-    {
-      "path": "vendor"
+      "versionDescription": "Guest file uploader with sessions, history and nightly cleanup."
     }
   ],
   "name": "Stash",

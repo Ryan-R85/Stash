@@ -1,8 +1,8 @@
 /**
- * Lists an object's fields for the vendored flow combobox (fsc_flowCombobox), which expects this shape.
- * Replaces FieldSelectorController from the Flow Actions Base Pack so Stash Improved needs no other package.
+ * Lists an object's fields for the vendored flow combobox (stashFlowCombobox), which expects this shape.
+ * Replaces FieldSelectorController from the Flow Actions Base Pack so Stash needs no other package.
  */
-public with sharing class StashImprovedFieldList {
+public with sharing class StashFieldList {
 
     /** One field. */
     public class Field {

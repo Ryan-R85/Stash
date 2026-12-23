@@ -141,7 +141,7 @@ export default class StashUploaderCPE extends LightningElement {
     @api
     validate() {
         const problems = [];
-        this.template.querySelectorAll('c-fsc_flow-combobox').forEach((c) => {
+        this.template.querySelectorAll('c-stash-flow-combobox').forEach((c) => {
             if (!c.reportValidity()) {
                 problems.push({ key: c.name || 'Error_' + problems.length, errorString: 'This field has an error (missing or invalid entry)' });
             }

@@ -165,7 +165,7 @@ private class StashTestsB {
     static void debugAndGuestSettingsAreSafeByDefault() {
         System.runAs(new User(Id = UserInfo.getUserId())) {
             Assert.isFalse(StashController.debugErrors, 'debug output must be off');
-            // REQUIRE_TOKEN_FOR_GUESTS is false while Stash Lite shares this org; Stash Lite enforces its own tickets.
+            Assert.isTrue(StashTriggerHandler.REQUIRE_TOKEN_FOR_GUESTS, 'guest uploads must need a token');
 
         }
     }
