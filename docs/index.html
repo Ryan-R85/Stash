@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Install Stash or Stash Lite, drag and drop file uploaders for Salesforce, from your browser.">
+<title>Install Stash for Salesforce</title>
+<style>
+:root{--bg:#eef2f1;--ink:#14292b;--mute:#4d6365;--card:#fff;--line:#c6d2d1;--brand:#0b6460;--on:#fff;--tint:#e0efec;--warn:#fff3d6;--warnline:#e3c67a}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1c1d;--ink:#e6efee;--mute:#a3b7b6;--card:#172829;--line:#36494a;--brand:#7fd1c7;--on:#0c2321;--tint:#1d3a39;--warn:#332a12;--warnline:#6b5722}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:42rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+h1{font-size:clamp(2rem,7vw,2.9rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 .75rem;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 .75rem}
+.lead{color:var(--mute);margin:0 0 2.25rem}
+fieldset{border:0;padding:0;margin:0 0 2rem;min-width:0}
+legend{font-size:1.2rem;font-weight:650;padding:0;margin-bottom:.75rem}
+.opt{display:flex;gap:.8rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer}
+.opt:has(:checked){border-color:var(--brand);background:var(--tint)}
+.opt:has(:disabled){opacity:.55;cursor:not-allowed}
+.opt input{width:1.15rem;height:1.15rem;margin:.25rem 0 0;accent-color:var(--brand);flex:none}
+.opt b{display:block}.opt small{font-size:.92rem;color:var(--mute)}
+input[type=text]{width:100%;font:inherit;padding:.7rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink)}
+.go{display:flex;align-items:center;justify-content:center;min-height:3.1rem;padding:.6rem 1rem;margin-bottom:.6rem;border-radius:.6rem;background:var(--brand);color:var(--on);font-weight:650;text-decoration:none}
+:focus-visible{outline:3px solid #d98a00;outline-offset:2px}
+.note{background:var(--warn);border:1px solid var(--warnline);border-radius:.6rem;padding:.9rem 1rem;margin:0 0 1rem}
+.after{border-top:1px solid var(--line);margin-top:2rem;padding-top:1.75rem}
+.after h3{margin:1.25rem 0 .4rem;font-size:1.02rem}
+ol{padding-left:1.3rem;margin:0}li{margin:.4rem 0}a{color:var(--brand)}a.go{color:var(--on)}
+.mute{color:var(--mute);font-size:.95rem}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Install Stash in your Salesforce org</h1>
+<p class="lead">Drag and drop file uploads for record pages, flows and Experience Cloud sites. You need to be an admin of the org.</p>
+
+<form id="form">
+<fieldset>
+<legend>What to install</legend>
+<label class="opt"><input type="checkbox" name="stash" checked><span><b>Stash</b><small>The full uploader, with upload history, reconnect and nightly cleanup.</small></span></label>
+<label class="opt"><input type="checkbox" name="lite"><span><b>Stash Lite</b><small>A smaller uploader with one tracking object and no scheduled job.</small></span></label>
+</fieldset>
+<fieldset>
+<legend>Where to install it</legend>
+<label class="opt"><input type="radio" name="org" value="test" checked><span><b>Sandbox</b><small>Try it here first.</small></span></label>
+<label class="opt"><input type="radio" name="org" value="login"><span><b>Production or Developer Edition</b><small id="prodNote">Your live org.</small></span></label>
+<label class="opt"><input type="radio" name="org" value="domain"><span><b>My Domain address</b><small>Use this if you log in with single sign-on.</small></span></label>
+<div id="domainRow" hidden><label for="domain">My Domain address</label><input type="text" id="domain" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="mycompany.my.salesforce.com"></div>
+</fieldset>
+<label class="opt" id="betaRow" hidden><input type="checkbox" name="beta"><span><b id="betaName">Use the beta</b><small>For sandboxes only.</small></span></label>
+</form>
+
+<div id="result" aria-live="polite"><p class="mute">Loading the current version…</p></div>
+
+<section class="after">
+<h2>After it installs</h2>
+<div id="afterStash"><h3>Stash</h3><ol>
+<li>In Setup, open Custom Metadata Types, then Stash Profile, Manage Records and Default. Set <b>Allowed Objects</b>, such as Case.</li>
+<li>Give people who upload the <b>Stash Guest Access</b> permission set.</li>
+<li>In Setup, open Apex Classes and choose Schedule Apex. Run <b>StashSessionCleanup</b> daily at 3 AM.</li>
+<li>Add <b>Stash Uploader</b> to a record page, site page or flow screen.</li></ol></div>
+<div id="afterLite" hidden><h3>Stash Lite</h3><ol>
+<li>In Setup, open Custom Metadata Types, then Stash Lite Profile, Manage Records and Default. Set <b>Allowed Objects</b>.</li>
+<li>Give people who upload the <b>Stash Lite Access</b> permission set.</li>
+<li>Add <b>Stash Lite Uploader</b> to a record page, site page or flow screen.</li></ol></div>
+<h3>Experience Cloud sites</h3>
+<p>Turn on <b>Allow site guest users to upload files</b> in Setup, give the site's guest user the permission set, then publish the site.</p>
+</section>
+</main>
+<script>
+const $=(id)=>document.getElementById(id), form=$('form'), out=$('result');
+const NAMES={stash:'Stash',lite:'Stash Lite'}, ID=/^04t[A-Za-z0-9]{12}(?:[A-Za-z0-9]{3})?$/;
+let data=null;
+const ok=(v)=>v&&ID.test(v.stash)&&ID.test(v.lite)?v:null;
+function p(text,cls){const e=document.createElement('p');e.className=cls||'mute';e.textContent=text;return e;}
+function host(){
+  const org=form.org.value;
+  if(org!=='domain')return org+'.salesforce.com';
+  const h=$('domain').value.trim().toLowerCase().replace(/^https:\/\//,'').replace(/\/.*$/,'').replace(/\.lightning\.force\.com$/,'.my.salesforce.com');
+  return /^[a-z0-9-]+(\.[a-z0-9-]+)*\.my\.salesforce\.com$/.test(h)?h:null;
+}
+function draw(){
+  $('domainRow').hidden=form.org.value!=='domain';
+  $('afterStash').hidden=!form.stash.checked;$('afterLite').hidden=!form.lite.checked;
+  if(!data)return;
+  const rel=ok(data.release),beta=ok(data.beta),prod=form.org.value==='login';
+  form.org[1].disabled=!rel;
+  $('prodNote').textContent=rel?'Your live org.':'Not available until the first full release.';
+  $('betaRow').hidden=!(rel&&beta)||prod;
+  if(beta)$('betaName').textContent='Use beta '+beta.version;
+  const useBeta=beta&&(!rel||(form.beta.checked&&!prod)), v=useBeta?beta:rel;
+  out.replaceChildren();
+  if(!v)return out.append(p('No version has been published yet. Check back soon.','note'));
+  const picks=['stash','lite'].filter((k)=>form[k].checked);
+  if(!picks.length)return out.append(p('Pick Stash, Stash Lite or both.'));
+  const h=host();
+  if(!h)return out.append(p('Enter an address that ends in .my.salesforce.com.'));
+  if(picks.includes('stash'))out.append(p('Stash blocks guest file uploads that don’t come through Stash or Stash Lite, across the whole org. Check your other guest upload forms first.','note'));
+  picks.forEach((k)=>{const a=document.createElement('a');a.className='go';a.target='_blank';a.rel='noopener';
+    a.href='https://'+h+'/packaging/installPackage.apexp?p0='+v[k];a.textContent='Install '+NAMES[k]+' '+v.version+(useBeta?' beta':'');out.append(a);});
+  out.append(p((picks.length>1?'Install one, wait for it to finish, then install the other. ':'')+'Salesforce opens in a new tab. Log in, choose Install for Admins Only, then click Install.'+(useBeta?' Betas install only in sandboxes and scratch orgs.':'')));
+}
+form.addEventListener('input',draw);form.addEventListener('submit',(e)=>e.preventDefault());
+draw();
+fetch('packages.json',{cache:'no-store'}).then((r)=>{if(!r.ok)throw 0;return r.json();}).then((j)=>{data=j;draw();})
+  .catch(()=>out.replaceChildren(p('The current version could not be loaded. Reload the page to try again.','note')));
+</script>
+</body>
+</html>

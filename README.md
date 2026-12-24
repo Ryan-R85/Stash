@@ -1,5 +1,9 @@
 # Stash
 
+## [Install Stash or Stash Lite](https://ryan-r85.github.io/Stash/)
+
+Pick one or both, choose your org, log in and click Install. No CLI needed.
+
 Drag and drop file uploader for Salesforce. Works for guest users on Experience Cloud, on record and app pages, and inside Screen Flows. Limits, file types, target objects and file renaming are enforced on the server.
 
 ## What's in it
@@ -48,7 +52,7 @@ Stash uses Salesforce's native uploader underneath, so large files work up to Sa
 ## Setup
 
 1. Setup > Salesforce Files > General Settings: turn on **Allow site guest users to upload files**.
-2. Deploy: `sf project deploy start --source-dir force-app --target-org <alias>`. Or use the install link, with no CLI (see **Installer**).
+2. Deploy: `sf project deploy start --source-dir force-app --target-org <alias>`. Or use the install link, with no CLI (see the link at the top).
 3. Guest profile (Experience site > Workspaces > Administration > Pages > Go to Force.com > Public Access Settings):
    - Apex Class Access: `StashController`, `StashAttachAction`
    - Field-Level Security: `Content Version` > `Stash Token`: Read and Edit
@@ -57,9 +61,19 @@ Stash uses Salesforce's native uploader underneath, so large files work up to Sa
 5. Add **Stash Uploader** in Experience Builder (or a record page, or a Screen Flow) and publish. On a record page, first add the object to the profile's **Allowed Objects**. The Default profile allows none, so it shows "This record cannot accept uploads."
 6. Schedule the nightly cleanup: Setup > Apex Classes > Schedule Apex, pick `StashSessionCleanup`, daily at 3 AM. Or run `System.schedule('Stash session cleanup', '0 0 3 * * ?', new StashSessionCleanup());`
 
-## Installer (no CLI for the person installing)
+## Making a new version (for the maintainer)
 
-Open `Stash-Installer.html` from the Stash-Installer releases, choose production or sandbox, log in, and click Install.
+Actions > **Build installer** > Run workflow. Enter a version such as `1.0.0`. It builds packages of Stash and Stash Lite and updates the [install page](https://ryan-r85.github.io/Stash/).
+
+- Leave **Release** off for a beta. The page offers it for sandboxes only, and production keeps the last release.
+- Turn it on for production. That needs 75% test coverage, and a released version number cannot be used again.
+
+One-time setup:
+
+1. Settings > Pages > Source: **GitHub Actions**. Then run Actions > **Publish install page** once.
+2. In the Salesforce org that will own the packages: Setup > Dev Hub. Turn on **Enable Dev Hub** and **Unlocked Packages**. Use an org you keep for good.
+3. Run `sf org login web --alias devhub`, then `sf org auth show-sfdx-auth-url --target-org devhub`. Add the result in Settings > Secrets and variables > Actions as `DEVHUB_AUTH_URL`. Treat it like a password: it gives full access as that user.
+4. Create a fine-grained GitHub token with read-only **Contents** access to Stash-Lite only. Add it as `STASH_LITE_TOKEN`.
 
 ## Security notes
 
