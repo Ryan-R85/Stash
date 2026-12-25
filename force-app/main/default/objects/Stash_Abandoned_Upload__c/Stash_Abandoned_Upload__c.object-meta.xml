@@ -11,6 +11,7 @@
     <description>A Stash upload that was never linked to a record and whose session has ended. Filled in by the nightly Stash cleanup. Review, attach the file to a record, or delete it.</description>
     <deploymentStatus>Deployed</deploymentStatus>
     <sharingModel>Private</sharingModel>
+    <externalSharingModel>Private</externalSharingModel>
     <enableActivities>false</enableActivities>
     <enableReports>true</enableReports>
     <enableHistory>false</enableHistory>

@@ -56,6 +56,10 @@
                 <behavior>Edit</behavior>
                 <field>Max_Files_Per_Record__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Delete_Abandoned_After_Days__c</field>
+            </layoutItems>
         </layoutColumns>
         <layoutColumns>
             <layoutItems>

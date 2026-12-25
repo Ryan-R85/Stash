@@ -11,6 +11,7 @@
     <description>Durable record of files Stash attached to a record. Kept after the upload session is cleaned up, so the uploader can still list earlier files.</description>
     <deploymentStatus>Deployed</deploymentStatus>
     <sharingModel>Private</sharingModel>
+    <externalSharingModel>Private</externalSharingModel>
     <enableActivities>false</enableActivities>
     <enableReports>true</enableReports>
     <enableHistory>false</enableHistory>

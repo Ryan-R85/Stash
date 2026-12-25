@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Retention_At__c</fullName>
+    <description>When the nightly job settled this file.</description>
+    <label>Retention Checked At</label>
+    <type>DateTime</type>
+</CustomField>

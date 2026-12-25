@@ -86,6 +86,7 @@ public without sharing class StashAttachAction {
         }
         if (!toInsert.isEmpty()) {
             insert as system toInsert;
+            audit(s, recordId, toInsert);
         }
         markAttached(s);
         bindAndClose(s, recordId, mode);
@@ -143,6 +144,16 @@ public without sharing class StashAttachAction {
             }
         }
         return toInsert;
+    }
+
+    private static void audit(Stash_Session__c s, Id recordId, List<ContentDocumentLink> added) {
+        List<Stash_Audit_Event__c> events = new List<Stash_Audit_Event__c>();
+        for (ContentDocumentLink l : added) {
+            Stash_Audit_Event__c e = StashAudit.newRow(StashAudit.ATTACHED, l.ContentDocumentId, s);
+            e.Record_Id__c = recordId;
+            events.add(e);
+        }
+        StashAudit.save(events);
     }
 
     // Record that these files reached a business record, so they no longer count as abandoned.

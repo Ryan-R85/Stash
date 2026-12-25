@@ -23,29 +23,39 @@ jobs:
     steps:
       - name: Check the secrets
         env:
-          AUTH_URL: ${{ secrets.DEVHUB_AUTH_URL }}
+          URL: ${{ secrets.DEVHUB_URL }}
+          ID: ${{ secrets.DEVHUB_CLIENT_ID }}
+          SECRET: ${{ secrets.DEVHUB_CLIENT_SECRET }}
           LITE_TOKEN: ${{ secrets.STASH_LITE_TOKEN }}
         run: |
-          if [ -z "$AUTH_URL" ]; then echo "::error::Add the DEVHUB_AUTH_URL secret first (see README)."; exit 1; fi
+          for n in URL ID SECRET; do
+            if [ -z "${!n}" ]; then echo "::error::Add the DEVHUB_URL, DEVHUB_CLIENT_ID and DEVHUB_CLIENT_SECRET secrets first (see README)."; exit 1; fi
+          done
           if [ -z "$LITE_TOKEN" ]; then echo "::error::Add the STASH_LITE_TOKEN secret first (see README)."; exit 1; fi
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+          [[ "$URL" =~ ^https://[a-zA-Z0-9.-]+\.my\.salesforce\.com/?$ ]] || { echo "::error::DEVHUB_URL must look like https://mycompany.my.salesforce.com"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: Ryan-R85/Stash-Lite
           token: ${{ secrets.STASH_LITE_TOKEN }}
           path: .lite
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-      - run: npm install --global @salesforce/cli
+      - run: npm install --global @salesforce/cli@2.162.7
       - name: Log in to the Dev Hub
         env:
-          AUTH_URL: ${{ secrets.DEVHUB_AUTH_URL }}
+          URL: ${{ secrets.DEVHUB_URL }}
+          ID: ${{ secrets.DEVHUB_CLIENT_ID }}
+          SECRET: ${{ secrets.DEVHUB_CLIENT_SECRET }}
         run: |
-          printf '%s' "$AUTH_URL" > "$RUNNER_TEMP/auth"
-          sf org login sfdx-url --sfdx-url-file "$RUNNER_TEMP/auth" --alias devhub --set-default-dev-hub
-          rm -f "$RUNNER_TEMP/auth"
+          ANSWER="$(curl -sS "${URL%/}/services/oauth2/token" --data-urlencode grant_type=client_credentials \
+            --data-urlencode "client_id@"<(printf %s "$ID") --data-urlencode "client_secret@"<(printf %s "$SECRET"))"
+          TOKEN="$(jq -r '.access_token // empty' <<<"$ANSWER")"
+          if [ -z "$TOKEN" ]; then echo "::error::Salesforce refused the login: $(jq -r '.error_description // .error // "no reason given"' <<<"$ANSWER")"; exit 1; fi
+          echo "::add-mask::$TOKEN"
+          SF_ACCESS_TOKEN="$TOKEN" sf org login access-token --instance-url "$(jq -r .instance_url <<<"$ANSWER")" --alias devhub --set-default-dev-hub --no-prompt
       - name: Build both packages
         env:
           VERSION: ${{ inputs.version }}

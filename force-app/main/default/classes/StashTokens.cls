@@ -39,7 +39,7 @@ public without sharing class StashTokens {
      */
     public static Map<String, Stash_Session__c> lockSessions(Set<String> tokens) {
         return byToken([
-            SELECT Id, Token__c, Max_Files__c, Max_File_Size_MB__c, Max_Total_MB__c, Allowed_Extensions__c,
+            SELECT Id, Token__c, Profile__c, Max_Files__c, Max_File_Size_MB__c, Max_Total_MB__c, Allowed_Extensions__c,
                    Target_Record_Id__c, Name_Template__c, Expires_At__c, Closed__c
             FROM Stash_Session__c
             WHERE Token__c IN :tokens

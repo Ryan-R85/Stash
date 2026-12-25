@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Read-only access to the Stash audit trail.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Stash Auditor</label>
+    <fieldPermissions><editable>false</editable><field>Stash_Audit_Event__c.Action__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Stash_Audit_Event__c.Document_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Stash_Audit_Event__c.Record_Id__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Stash_Audit_Event__c.Profile__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Stash_Audit_Event__c.Session_Id__c</field><readable>true</readable></fieldPermissions>
+    <objectPermissions><allowCreate>false</allowCreate><allowDelete>false</allowDelete><allowEdit>false</allowEdit><allowRead>true</allowRead><modifyAllRecords>false</modifyAllRecords><object>Stash_Audit_Event__c</object><viewAllRecords>true</viewAllRecords></objectPermissions>
+    <tabSettings><tab>Stash_Audit_Event__c</tab><visibility>Visible</visibility></tabSettings>
+</PermissionSet>

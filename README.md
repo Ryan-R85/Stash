@@ -16,7 +16,8 @@ Drag and drop file uploader for Salesforce. Works for guest users on Experience 
 | `StashVersionTrigger` | Renames files and enforces the rules on every upload |
 | `StashController` | Creates sessions, lists and removes files |
 | `Stash: Attach Uploads to Record` | Flow action: attach a session's files to a record created later |
-| `StashSessionCleanup` | Optional nightly cleanup of expired sessions |
+| `StashSessionCleanup` | Nightly cleanup of expired sessions, and of abandoned files once their wait is over |
+| `Stash_Audit_Event__c` | Audit trail: files accepted, attached, removed and deleted. Read it with **Stash Auditor** |
 
 ## Profiles (per site / per object)
 
@@ -72,8 +73,15 @@ One-time setup:
 
 1. Settings > Pages > Source: **GitHub Actions**. Then run Actions > **Publish install page** once.
 2. In the Salesforce org that will own the packages: Setup > Dev Hub. Turn on **Enable Dev Hub** and **Unlocked Packages**. Use an org you keep for good.
-3. Run `sf org login web --alias devhub`, then `sf org auth show-sfdx-auth-url --target-org devhub`. Add the result in Settings > Secrets and variables > Actions as `DEVHUB_AUTH_URL`. Treat it like a password: it gives full access as that user.
+3. In that org, create a login for GitHub. No CLI is needed.
+   - Setup > External Client App Manager > New External Client App. Name it `Stash builds` and enable OAuth with the callback `https://login.salesforce.com/services/oauth2/success` and the scope **Manage user data via APIs (api)**.
+   - Turn on **Client Credentials Flow**. In the app's policies, turn it on there too and set **Run As** to a user who can create packages.
+   - In this repository's Settings > Secrets and variables > Actions, add `DEVHUB_URL` (your My Domain address, like `https://mycompany.my.salesforce.com`), `DEVHUB_CLIENT_ID` and `DEVHUB_CLIENT_SECRET`.
 4. Create a fine-grained GitHub token with read-only **Contents** access to Stash-Lite only. Add it as `STASH_LITE_TOKEN`.
+
+## Security and compliance
+
+See [COMPLIANCE.md](COMPLIANCE.md) for how Stash maps to SOC 2, HIPAA and ISO 27001, and [SECURITY.md](SECURITY.md) to report a problem.
 
 ## Security notes
 

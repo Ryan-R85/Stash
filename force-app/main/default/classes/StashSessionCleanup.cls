@@ -8,6 +8,8 @@
  * A session is deleted only when ALL of its history was saved. Any session whose history could not be
  * saved is kept and tried again on the next run.
  *
+ * It then deletes abandoned files whose waiting time is over (StashRetention).
+ *
  * Schedule nightly at 3am:
  *   System.schedule('Stash session cleanup', '0 0 3 * * ?', new StashSessionCleanup());
  */
@@ -23,6 +25,7 @@ public without sharing class StashSessionCleanup implements Schedulable {
      */
     public void execute(SchedulableContext sc) {
         cleanExpired();
+        StashRetention.purge();
     }
 
     /**

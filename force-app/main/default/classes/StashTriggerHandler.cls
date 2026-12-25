@@ -51,6 +51,7 @@ public without sharing class StashTriggerHandler {
         Map<Id, StashUploadRules.Usage> usage = new Map<Id, StashUploadRules.Usage>();
         List<ContentDocumentLink> links = new List<ContentDocumentLink>();
         List<Stash_File__c> records = new List<Stash_File__c>();
+        List<Stash_Audit_Event__c> events = new List<Stash_Audit_Event__c>();
     }
 
     /**
@@ -81,6 +82,7 @@ public without sharing class StashTriggerHandler {
         if (!links.isEmpty()) {
             insert as system links;
         }
+        StashAudit.save(b.events);
     }
 
     // Tokens of the new files. A guest file with no Stash token at all is refused.
@@ -117,6 +119,7 @@ public without sharing class StashTriggerHandler {
         u.count++;
         u.bytes += cv.ContentSize == null ? 0 : cv.ContentSize;
         b.records.add(fileRecord(s, cv));
+        b.events.add(StashAudit.newRow(StashAudit.ACCEPTED, cv.ContentDocumentId, s));
         // Files are held on the session only. They reach the target record when the visitor
         // proceeds (finalizeSession, or the Attach action). Until then they count as not attached.
         b.links.add(link(cv.ContentDocumentId, s.Id));

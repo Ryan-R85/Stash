@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Delete_Abandoned_After_Days__c</fullName>
+    <label>Delete Abandoned After Days</label>
+    <description>Files uploaded but never attached to a record are deleted this many days after their session ends. Files that staff put on a record are kept. Blank = never delete.</description>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <precision>5</precision>
+    <scale>0</scale>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

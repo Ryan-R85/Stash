@@ -11,6 +11,10 @@
         <value xsi:nil="true"/>
     </values>
     <values>
+        <field>Delete_Abandoned_After_Days__c</field>
+        <value xsi:type="xsd:double">30.0</value>
+    </values>
+    <values>
         <field>Max_File_Size_MB__c</field>
         <value xsi:type="xsd:double">100.0</value>
     </values>

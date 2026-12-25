@@ -1,0 +1,30 @@
+name: Security scan
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: npm install --global @salesforce/cli@2.162.7
+      - run: sf plugins install code-analyzer@5.17.0
+      - name: Scan Stash's own code (fails on a critical finding)
+        run: sf code-analyzer run --workspace force-app/main --rule-selector Security --rule-selector Recommended --severity-threshold 1 --output-file scan.html
+      - name: Keep the report as evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: security-scan
+          path: scan.html
+          retention-days: 90

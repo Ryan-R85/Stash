@@ -12,7 +12,8 @@
     <fieldPermissions><editable>true</editable><field>Stash_Session__c.Name_Template__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Stash_Session__c.Profile__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Stash_Session__c.Target_Record_Id__c</field><readable>true</readable></fieldPermissions>
-    <fieldPermissions><editable>true</editable><field>Stash_Session__c.Token__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Stash_Abandoned_Upload__c.Retention_Result__c</field><readable>true</readable></fieldPermissions>
+    <fieldPermissions><editable>false</editable><field>Stash_Abandoned_Upload__c.Retention_At__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Stash_File__c.Document_Id__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Stash_File__c.Extension__c</field><readable>true</readable></fieldPermissions>
     <fieldPermissions><editable>true</editable><field>Stash_File__c.File_Name__c</field><readable>true</readable></fieldPermissions>

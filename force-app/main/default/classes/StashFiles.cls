@@ -24,6 +24,7 @@ public without sharing class StashFiles {
         }
         delete as system match;
         delete as system new ContentDocument(Id = Id.valueOf(documentId));
+        StashAudit.save(new List<Stash_Audit_Event__c>{ StashAudit.newRow(StashAudit.REMOVED, documentId, s) });
     }
 
     private static Stash_Session__c openSession(String token) {
