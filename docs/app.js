@@ -21,6 +21,14 @@ const STEPS = {
         'Publish the site, then test an upload in a private window.'
     ]]
 };
+const REMOVE = [
+    ['stash', 'Take Stash Uploader off every record page, site page and flow. Delete old flow versions that use it.'],
+    ['stash', 'In Setup, open Scheduled Jobs and delete the job that runs StashSessionCleanup.'],
+    ['lite', 'Take Stash Lite Uploader off every record page, site page and flow. Delete old flow versions that use it.'],
+    ['any', 'Remove its permission sets from everyone, including the site’s guest user.'],
+    ['any', 'Export any upload records you must keep, such as for an audit.'],
+    ['any', 'Open Installed Packages, choose Uninstall next to the package, and confirm. If Salesforce lists something still using it, remove that and try again.']
+];
 let data = null;
 
 const ok = (v) => (v && ID.test(v.stash) && ID.test(v.lite) ? v : null);
@@ -42,6 +50,18 @@ function host() {
     if (org !== 'domain') return org + '.salesforce.com';
     const h = $('domain').value.trim().toLowerCase().replace(/^https:\/\//, '').replace(/\/.*$/, '').replace(/\.lightning\.force\.com$/, '.my.salesforce.com');
     return /^[a-z0-9-]+(\.[a-z0-9-]+)*\.my\.salesforce\.com$/.test(h) ? h : null;
+}
+
+function drawRemove() {
+    const h = host();
+    const path = '/lightning/setup/ImportedPackage/home';
+    $('removeLink').hidden = !h;
+    $('removeHelp').textContent = h ? 'Opens the org you chose in step 2. If you land on another page, go to Setup and search for Installed Packages.' : 'Enter your My Domain address in step 2 first.';
+    if (h) $('removeLink').href = form.org.value === 'domain' ? 'https://' + h + path : 'https://' + h + '/?startURL=' + encodeURIComponent(path);
+    const both = form.stash.checked === form.lite.checked;
+    const list = el('ol');
+    REMOVE.filter(([k]) => k === 'any' || both || form[k].checked).forEach(([, text]) => list.append(el('li', '', text)));
+    $('removeSteps').replaceChildren(list);
 }
 
 function buildSteps() {
@@ -67,6 +87,7 @@ function draw() {
     $('domainRow').hidden = form.org.value !== 'domain';
     $('steps-stash').hidden = !form.stash.checked;
     $('steps-lite').hidden = !form.lite.checked;
+    drawRemove();
     if (!data) return;
     const v = ok(data.release);
     out.replaceChildren();

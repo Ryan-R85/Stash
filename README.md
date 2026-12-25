@@ -4,6 +4,8 @@
 
 Pick one or both, choose your org, log in and click Install. No CLI needed.
 
+To take it out of an org, use **Remove it from an org** on the same page.
+
 Drag and drop file uploader for Salesforce. Works for guest users on Experience Cloud, on record and app pages, and inside Screen Flows. Limits, file types, target objects and file renaming are enforced on the server.
 
 ## What's in it

@@ -51,6 +51,17 @@
 <p class="mute">Tick these off as you go. Your progress stays in this browser.</p>
 <div id="steps"></div>
 </section>
+<section class="remove" id="remove">
+<h2>Remove it from an org</h2>
+<details>
+<summary>Show the steps to uninstall</summary>
+<p class="note">Uninstalling deletes Stash's settings and upload records for good. Files already attached to your records stay. Files never attached to a record also stay, but nothing will clean them up.</p>
+<div id="removeSteps"></div>
+<div class="buttons"><a class="go quiet" id="removeLink" target="_blank" rel="noopener" href="https://test.salesforce.com/">Open Installed Packages</a></div>
+<p class="mute" id="removeHelp">Opens the org you chose in step 2. If you land on another page, go to Setup and search for Installed Packages.</p>
+<p class="mute">Not in that list? Then it was deployed with the Salesforce CLI and has to be removed that way.</p>
+</details>
+</section>
 <section class="trust">
 <h2>Security</h2>
 <p>Stash runs inside your org and sends no data anywhere else. This page has no tracking and never sees your login: Salesforce handles it.</p>
