@@ -7,8 +7,7 @@
  *   - a target record is accepted only if its object is listed in the profile's Allowed_Objects__c
  *     and it exists. No guest sharing rule is needed.
  *
- * This class holds the entry points the page calls. The work is in StashSessions, StashState, StashProfiles,
- * StashDiagnostics, StashNaming and StashUtil.
+ * This class holds the entry points the page calls. The work is in StashService.
  */
 public without sharing class StashController {
 
@@ -148,7 +147,7 @@ public without sharing class StashController {
     @AuraEnabled
     public static SessionState createSession(SessionRequest request) {
         try {
-            return StashSessions.create(request == null ? new SessionRequest() : request);
+            return StashService.createSession(request == null ? new SessionRequest() : request);
         } catch (AuraHandledException e) {
             throw e;
         } catch (Exception e) {
@@ -180,9 +179,9 @@ public without sharing class StashController {
 
     private static Integer finalizeWith(String token, StashAttachAction.CloseMode mode) {
         try {
-            Stash_Session__c s = StashSessions.loadSession(token);
+            Stash_Session__c s = StashService.loadSession(token);
             if (s == null || s.Expires_At__c < Datetime.now()) {
-                throw StashUtil.fail('Your upload session has expired. Please upload again.');
+                throw StashService.fail('Your upload session has expired. Please upload again.');
             }
             if (String.isBlank(s.Target_Record_Id__c)) {
                 return 0; // nothing to attach to here; the Attach action handles this case
@@ -203,11 +202,11 @@ public without sharing class StashController {
     @AuraEnabled
     public static SessionState getState(String token) {
         try {
-            Stash_Session__c s = StashSessions.loadSession(token);
+            Stash_Session__c s = StashService.loadSession(token);
             if (s == null) {
-                throw StashUtil.fail('Upload session not found. Reload the page.');
+                throw StashService.fail('Upload session not found. Reload the page.');
             }
-            return StashState.build(s);
+            return StashService.buildState(s);
         } catch (AuraHandledException e) {
             throw e;
         } catch (Exception e) {
@@ -223,7 +222,7 @@ public without sharing class StashController {
     @AuraEnabled
     public static void removeFile(String token, String documentId) {
         try {
-            StashFiles.remove(token, documentId);
+            StashService.removeFile(token, documentId);
         } catch (AuraHandledException e) {
             throw e;
         } catch (Exception e) {
@@ -242,17 +241,17 @@ public without sharing class StashController {
     @AuraEnabled
     public static List<Check> diagnose(String token, String profile, String recordId) {
         if (!debugErrors) {
-            throw StashUtil.fail('Diagnostics are turned off.');
+            throw StashService.fail('Diagnostics are turned off.');
         }
-        return StashDiagnostics.run(token, profile, recordId);
+        return StashService.diagnose(token, profile, recordId);
     }
 
     private static AuraHandledException debugFail(String friendly, Exception e) {
         if (!debugErrors) {
-            return StashUtil.fail(friendly);
+            return StashService.fail(friendly);
         }
         String stack = String.isBlank(e.getStackTraceString()) ? '' : ' | ' + e.getStackTraceString().replace('\n', ' > ');
         String detail = friendly + ' [' + e.getTypeName() + ': ' + e.getMessage() + ' | line ' + e.getLineNumber() + stack + ']';
-        return StashUtil.fail(detail.length() > 900 ? detail.substring(0, 900) : detail);
+        return StashService.fail(detail.length() > 900 ? detail.substring(0, 900) : detail);
     }
 }

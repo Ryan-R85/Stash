@@ -22,7 +22,7 @@ import {
     flowComboboxDefaults
 } from 'c/stashFlowComboboxUtils';
 const Placeholder_Text = 'Manual reference allowed';
-import getObjectFields from '@salesforce/apex/StashFieldList.getObjectFields';
+import getObjectFields from '@salesforce/apex/StashService.getObjectFields';
 
 // TODO: Handle outputs from Filter and Transform
 /*  Filter Notes (Eric Smith)

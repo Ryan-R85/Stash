@@ -86,7 +86,6 @@ public without sharing class StashAttachAction {
         }
         if (!toInsert.isEmpty()) {
             insert as system toInsert;
-            audit(s, recordId, toInsert);
         }
         markAttached(s);
         bindAndClose(s, recordId, mode);
@@ -98,7 +97,7 @@ public without sharing class StashAttachAction {
 
     // Loads the session and locks it, so two attaches cannot bind it to two different records at once.
     private static Stash_Session__c lockedSession(String token, Id recordId) {
-        Stash_Session__c s = StashSessions.loadSession(token);
+        Stash_Session__c s = StashService.loadSession(token);
         if (s == null || s.Expires_At__c < Datetime.now()) {
             throw new AttachException('Upload session not found or expired.');
         }
@@ -114,9 +113,9 @@ public without sharing class StashAttachAction {
     }
 
     private static Stash_Profile__mdt checkProfile(Stash_Session__c s, Id recordId) {
-        Stash_Profile__mdt p = StashProfiles.loadProfile(s.Profile__c);
+        Stash_Profile__mdt p = StashService.loadProfile(s.Profile__c);
         String objName = recordId.getSObjectType().getDescribe().getName().toLowerCase();
-        if (p == null || !StashUtil.parseList(p.Allowed_Objects__c).contains(objName)) {
+        if (p == null || !StashService.parseList(p.Allowed_Objects__c).contains(objName)) {
             throw new AttachException('Uploads are not enabled for this type of record.');
         }
         return p;
@@ -144,16 +143,6 @@ public without sharing class StashAttachAction {
             }
         }
         return toInsert;
-    }
-
-    private static void audit(Stash_Session__c s, Id recordId, List<ContentDocumentLink> added) {
-        List<Stash_Audit_Event__c> events = new List<Stash_Audit_Event__c>();
-        for (ContentDocumentLink l : added) {
-            Stash_Audit_Event__c e = StashAudit.newRow(StashAudit.ATTACHED, l.ContentDocumentId, s);
-            e.Record_Id__c = recordId;
-            events.add(e);
-        }
-        StashAudit.save(events);
     }
 
     // Record that these files reached a business record, so they no longer count as abandoned.

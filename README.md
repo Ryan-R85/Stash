@@ -17,7 +17,7 @@ Drag and drop file uploader for Salesforce. Works for guest users on Experience 
 | `StashController` | Creates sessions, lists and removes files |
 | `Stash: Attach Uploads to Record` | Flow action: attach a session's files to a record created later |
 | `StashSessionCleanup` | Nightly cleanup of expired sessions, and of abandoned files once their wait is over |
-| `Stash_Audit_Event__c` | Audit trail: files accepted, attached, removed and deleted. Read it with **Stash Auditor** |
+| `StashService` | All the logic behind the other classes, and the trigger. Guests have no access to it |
 
 ## Profiles (per site / per object)
 
@@ -62,6 +62,12 @@ Stash uses Salesforce's native uploader underneath, so large files work up to Sa
 5. Add **Stash Uploader** in Experience Builder (or a record page, or a Screen Flow) and publish. On a record page, first add the object to the profile's **Allowed Objects**. The Default profile allows none, so it shows "This record cannot accept uploads."
 6. Schedule the nightly cleanup: Setup > Apex Classes > Schedule Apex, pick `StashSessionCleanup`, daily at 3 AM. Or run `System.schedule('Stash session cleanup', '0 0 3 * * ?', new StashSessionCleanup());`
 
+## Upgrading an org that has the older classes
+
+Stash used to have many small classes. They are now four: `StashController`, `StashService`, `StashAttachAction` and `StashSessionCleanup`. After deploying, remove the old ones:
+
+`sf project deploy start --manifest legacy-cleanup/merged-classes/package.xml --post-destructive-changes legacy-cleanup/merged-classes/destructiveChanges.xml --target-org <alias>`
+
 ## Making a new version (for the maintainer)
 
 Actions > **Build installer** > Run workflow. Enter a version such as `1.0.0`. It builds packages of Stash and Stash Lite and updates the [install page](https://ryan-r85.github.io/Stash/).
@@ -87,7 +93,7 @@ See [COMPLIANCE.md](COMPLIANCE.md) for how Stash maps to SOC 2, HIPAA and ISO 27
 - Limits come from custom metadata only. The browser never sets them.
 - No guest sharing rule is required. The object must be in the profile's Allowed Objects and the record must exist, but the guest is never shown the record. Anyone who knows a record Id of an allowed object can add files to it, up to the limit. Keep Allowed Objects narrow and Max Files sensible.
 - Templates can read any field on the target record, and the result is shown to the visitor as the file name. Don't put sensitive fields in a template.
-- `StashTriggerHandler.REQUIRE_TOKEN_FOR_GUESTS` rejects guest uploads that don't come through Stash. It's on by default, so other guest uploads in the org (Flows, OmniStudio and so on) are refused once Stash is deployed. Set it to `false` first if any must keep working. Files with a Stash Lite ticket are let through.
+- `StashService.REQUIRE_TOKEN_FOR_GUESTS` rejects guest uploads that don't come through Stash. It's on by default, so other guest uploads in the org (Flows, OmniStudio and so on) are refused once Stash is deployed. Set it to `false` first if any must keep working. Files with a Stash Lite ticket are let through.
 
 ## Updates in this version
 

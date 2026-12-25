@@ -12,7 +12,7 @@ Stash runs entirely inside your Salesforce org. It has no servers, sends no data
 | Only listed objects accept files. Guests get no object access | Yes | Yes | CC6.1, CC6.3 | 164.312(a)(1) | A.5.15, A.8.3 |
 | A secret can be required for each record | Record Key Field | No | CC6.1 | 164.312(d) | A.8.5 |
 | Type, size and count limits. Script and program types always refused | Yes | Yes | CC6.8, PI1.2 | 164.312(c)(1) | A.8.7, A.8.26 |
-| Audit trail of accepted, attached, removed and deleted files, with no file names | `Stash_Audit_Event__c` | `Stash_Lite_Audit_Event__c` | CC7.2 | 164.312(b) | A.8.15 |
+| A trace of what happened to each file: attached, removed or deleted, by whom and when | File, Upload History and Abandoned Upload rows | Stash Lite File rows | CC7.2 | 164.312(b) | A.8.15 |
 | Read-only auditor role | Stash Auditor | Stash Lite Auditor | CC6.3 | 164.308(a)(4) | A.5.3, A.8.2 |
 | Files that never reach a record are deleted | After 30 days (setting) | After 3 days, when the next session starts | C1.2 | 164.310(d)(2)(i) | A.8.10 |
 | Errors shown to visitors hide technical detail | Yes | Yes | CC6.1 | 164.312(a)(1) | A.8.26 |
@@ -28,7 +28,7 @@ Without these, an auditor will find gaps whatever Stash does.
 4. **Require multi-factor login** for staff, and review who has *View All Data*, *Modify All Data*, *Customize Application* and *Query All Files*.
 5. **Set the profile tightly.** Allow only the objects and file types you need. Set Session Minutes to 30 for health data. For guest uploads in Stash, set Record Key Field and Allowed Sites. Leave Show Previous Files off, because file names can identify people.
 6. **Schedule `StashSessionCleanup`** nightly, run by a user with *Query All Files*. Without it nothing is deleted. Deleted files stay in the Recycle Bin for up to 15 days.
-7. **Keep and review the audit trail.** Stash never deletes it. HIPAA documentation is kept for six years. System administrators can still change rows, so export them, or use Shield Event Monitoring or Field Audit Trail, if you need a tamper-proof copy.
+7. **Keep and review the upload records.** Stash never deletes the finished ones, so expect about 2 KB of data storage per file. HIPAA documentation is kept for six years. System administrators can still change rows, so export them, or use Shield Event Monitoring or Field Audit Trail, if you need a tamper-proof copy.
 8. **Keep debugging off:** Debug Mode on Stash Lite profiles, and the debug panel on both uploaders.
 9. **Write down** your risk analysis, access reviews, incident plan and supplier reviews. Auditors test these more than code.
 
@@ -36,8 +36,10 @@ Without these, an auditor will find gaps whatever Stash does.
 
 - **No independent test yet.** Get a penetration test before you handle regulated data.
 - **Refused uploads are not logged.** Salesforce undoes the whole transaction, including any log row. Event Monitoring can fill the gap.
+- **Traces cover outcomes, not every step.** There is no row for viewing or downloading a file. Use Event Monitoring for that.
+- **Stash Lite's signing key is stored in the org**, in a field no permission set opens. Administrators who grant themselves access can read it.
 - **File contents are not inspected.** Checks use the file extension, so a renamed file can pass.
 - **Stash Lite has no per-record secret.** Anyone who has a record's id and can open the page can add files to that record. For guest uploads of health data, use Stash with a Record Key Field.
-- **Both run in system mode on purpose**, because guests have no access to these objects. Each access decision is made in Apex. Code scanners flag this, and a reviewer should read `StashController`, `StashSessions` and `StashProfiles`, or `StashLite` and `StashLiteUtil`.
-- **File names are kept** in Upload History and Abandoned Upload rows (Stash) until you delete them.
+- **Both run in system mode on purpose**, because guests have no access to these objects. Each access decision is made in Apex. Code scanners flag this, and a reviewer should read `StashController` and `StashService`, or `StashLite` and `StashLiteService`.
+- **File names are kept** in Upload History and Abandoned Upload rows (Stash) until you delete them. Stash Lite clears them after 3 days.
 - **HIPAA may change.** A stricter Security Rule was proposed in January 2025 and is not final.
