@@ -24,7 +24,7 @@ h2{display:flex;align-items:center;gap:.65rem;font-size:1.35rem;letter-spacing:-
 .opt:has(:disabled){opacity:.6;cursor:not-allowed}
 input[type=checkbox],input[type=radio]{width:1.2rem;height:1.2rem;margin:.22rem 0 0;accent-color:var(--brand);flex:none}
 label b,label small{display:block}label small{font-size:.94rem;color:var(--mute)}
-#domainRow,#betaRow{margin-top:.8rem}#domainRow label{font-weight:600}
+#domainRow{margin-top:.8rem}#domainRow label{font-weight:600}
 input[type=text]{display:block;width:100%;max-width:32rem;margin-top:.3rem;font:inherit;padding:.7rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink)}
 .go{display:flex;align-items:center;justify-content:center;min-height:3.2rem;padding:.6rem 1.4rem;border-radius:.6rem;background:var(--brand);color:var(--on);font-weight:650;text-decoration:none}
 .go:hover{filter:brightness(1.08)}

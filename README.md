@@ -66,8 +66,7 @@ Stash uses Salesforce's native uploader underneath, so large files work up to Sa
 
 Actions > **Build installer** > Run workflow. Enter a version such as `1.0.0`. It builds packages of Stash and Stash Lite and updates the [install page](https://ryan-r85.github.io/Stash/).
 
-- Leave **Release** off for a beta. The page offers it for sandboxes only, and production keeps the last release.
-- Turn it on for production. That needs 75% test coverage, and a released version number cannot be used again.
+Every version is a full release that sandboxes and production can both install. Test it in a sandbox before production. A release needs 75% test coverage, and its version number cannot be used again.
 
 One-time setup:
 

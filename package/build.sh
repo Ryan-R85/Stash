@@ -1,16 +1,14 @@
 #!/usr/bin/env bash
 # Builds unlocked packages of Stash and Stash Lite, then puts their ids in docs/packages.json for the install page.
-# Usage: bash package/build.sh <major.minor.patch> <true|false: release> <stash folder> <stash-lite folder>
+# Usage: bash package/build.sh <major.minor.patch> <stash folder> <stash-lite folder>
 # Needs a default Dev Hub. Normally run by the "Build installer" GitHub Action.
 set -euo pipefail
 shopt -s inherit_errexit
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
 VERSION="${1:?Version required, like 1.0.0}"
-RELEASE="${2:-false}"
-STASH_SRC="${3:?Stash folder required}"
-LITE_SRC="${4:?Stash Lite folder required}"
-[[ "$RELEASE" == true || "$RELEASE" == false ]] || { echo "Release must be true or false" >&2; exit 1; }
+STASH_SRC="${2:?Stash folder required}"
+LITE_SRC="${3:?Stash Lite folder required}"
 [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Version must look like 1.0.0" >&2; exit 1; }
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
@@ -54,14 +52,8 @@ STASH_ID="$(build "Stash" "$(cd "$STASH_SRC" && pwd)")"
 LITE_ID="$(build "Stash Lite" "$(cd "$LITE_SRC" && pwd)")"
 
 # Released version numbers cannot be reused, so release only after both have built.
-if [ "$RELEASE" = true ]; then
-  run package version promote --package "$STASH_ID" --no-prompt >/dev/null
-  run package version promote --package "$LITE_ID" --no-prompt >/dev/null
-fi
+run package version promote --package "$STASH_ID" --no-prompt >/dev/null
+run package version promote --package "$LITE_ID" --no-prompt >/dev/null
 
-# A release replaces the beta. A beta never touches the released links that production uses.
-jq --arg s "$STASH_ID" --arg l "$LITE_ID" --arg v "$VERSION" --argjson r "$RELEASE" '
-  {version:$v, stash:$s, lite:$l} as $new
-  | if $r then .release=$new | .beta=null else .beta=$new end' docs/packages.json > "$WORK/packages.json"
-cp "$WORK/packages.json" docs/packages.json
+jq -n --arg s "$STASH_ID" --arg l "$LITE_ID" --arg v "$VERSION" '{release: {version:$v, stash:$s, lite:$l}}' > docs/packages.json
 echo "Built Stash ($STASH_ID) and Stash Lite ($LITE_ID)"

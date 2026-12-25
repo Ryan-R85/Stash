@@ -68,15 +68,7 @@ function draw() {
     $('steps-stash').hidden = !form.stash.checked;
     $('steps-lite').hidden = !form.lite.checked;
     if (!data) return;
-    const rel = ok(data.release);
-    const beta = ok(data.beta);
-    const prod = form.org.value === 'login';
-    form.querySelector('[value=login]').disabled = !rel;
-    $('prodNote').textContent = rel ? 'Your live org.' : 'Opens with the first full release.';
-    $('betaRow').hidden = !(rel && beta) || prod;
-    if (beta) $('betaName').textContent = 'Use beta ' + beta.version;
-    const useBeta = Boolean(beta && (!rel || (form.beta.checked && !prod)));
-    const v = useBeta ? beta : rel;
+    const v = ok(data.release);
     out.replaceChildren();
     if (!v) return out.append(el('p', 'note', 'No version has been published yet, so there is nothing to install today. Install buttons appear here with the first version.'));
     const picks = ['stash', 'lite'].filter((k) => form[k].checked);
@@ -86,7 +78,7 @@ function draw() {
     if (picks.includes('stash')) out.append(el('p', 'note', 'Stash blocks guest file uploads that don’t come through Stash or Stash Lite, across the whole org. Check your other guest upload forms first.'));
     const row = el('div', 'buttons');
     picks.forEach((k) => {
-        const a = el('a', 'go', 'Install ' + NAMES[k] + ' ' + v.version + (useBeta ? ' beta' : ''));
+        const a = el('a', 'go', 'Install ' + NAMES[k] + ' ' + v.version);
         a.target = '_blank';
         a.rel = 'noopener';
         a.href = 'https://' + h + '/packaging/installPackage.apexp?p0=' + v[k];
@@ -94,8 +86,7 @@ function draw() {
     });
     out.append(row, el('p', 'mute',
         (picks.length > 1 ? 'Install one, wait for it to finish, then install the other. ' : '') +
-        'Salesforce opens in a new tab. Log in, choose Install for Admins Only, then click Install.' +
-        (useBeta ? ' Betas install only in sandboxes and scratch orgs.' : '')));
+        'Salesforce opens in a new tab. Log in, choose Install for Admins Only, then click Install.'));
 }
 
 buildSteps();

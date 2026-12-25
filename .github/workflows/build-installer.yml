@@ -6,10 +6,6 @@ on:
         description: Version, like 1.0.0
         required: true
         default: 1.0.0
-      release:
-        description: Release it, so production orgs can install it
-        type: boolean
-        default: false
 permissions:
   contents: read
 concurrency: build-installer
@@ -59,8 +55,7 @@ jobs:
       - name: Build both packages
         env:
           VERSION: ${{ inputs.version }}
-          RELEASE: ${{ inputs.release }}
-        run: bash package/build.sh "$VERSION" "$RELEASE" . .lite
+        run: bash package/build.sh "$VERSION" . .lite
       - name: Save the new install links
         env:
           VERSION: ${{ inputs.version }}
