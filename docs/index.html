@@ -10,7 +10,7 @@
 <meta name="description" content="File uploads for Salesforce records, flows and sites. Pick one, log in, click Install.">
 <title>Install Stash for Salesforce</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main>
@@ -21,7 +21,7 @@
 <p id="status" class="status" role="status" hidden></p>
 <div class="cards">
 <article class="card">
-<img src="img/stash.webp?v=2" width="1280" height="752" alt="Stash: a large drop area with a counter showing 3 of 20 files">
+<img src="img/stash.webp?v=3" width="1280" height="752" alt="Stash: a large drop area with a counter showing 3 of 20 files">
 <div class="body">
 <h2>Stash</h2>
 <p>For public sites and sensitive files. It blocks guest uploads from other forms in your org.</p>
@@ -29,16 +29,29 @@
 </div>
 </article>
 <article class="card">
-<img src="img/lite.webp?v=2" width="1280" height="752" alt="Stash Lite: a Salesforce upload button above a plain list of three files">
+<img src="img/lite.webp?v=3" width="1280" height="752" alt="Stash Lite: a Salesforce upload button above a plain list of three files">
 <div class="body">
 <h2>Stash Lite</h2>
-<p>For simple pages and flows inside your company. Smaller, with no nightly job.</p>
+<p>For simple pages and flows inside your company.</p>
 <div class="actions" data-key="lite" hidden><a class="go" target="_blank" rel="noopener">Install Stash Lite</a><a class="alt" target="_blank" rel="noopener">Use a sandbox instead</a></div>
 </div>
 </article>
 </div>
+<section class="compare">
+<h2 id="diff">What's the difference?</h2>
+<table aria-labelledby="diff">
+<thead><tr><td></td><th scope="col">Stash</th><th scope="col">Lite</th></tr></thead>
+<tbody>
+<tr><th scope="row">Files save to the record</th><td>When you press Submit</td><td>As they upload</td></tr>
+<tr><th scope="row">Secret key for each record</th><td class="yes">Yes</td><td>No</td></tr>
+<tr><th scope="row">Several upload boxes with their own file types</th><td class="yes">Yes</td><td>No</td></tr>
+<tr><th scope="row">Styling</th><td>Color and custom CSS</td><td>Color only</td></tr>
+<tr><th scope="row">Upkeep</th><td>One nightly job</td><td class="yes">None</td></tr>
+</tbody>
+</table>
+</section>
 <footer><a href="help.html#setup">Finish setup</a><a href="help.html#uninstall">Uninstall</a><a href="help.html#security">Security</a></footer>
 </main>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

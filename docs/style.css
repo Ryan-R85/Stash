@@ -17,6 +17,12 @@ header span{display:block}
 .alt{display:inline-block;padding:.75rem .5rem 0}
 a{color:var(--brand)}
 .status{margin:0 0 1.5rem;padding:.85rem 1rem;border-radius:.6rem;background:#3a2f12;color:#ffe9b3}
+.compare{margin-top:2.75rem}
+.compare h2{margin:0 0 .75rem;font-size:1.4rem;letter-spacing:-.01em}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{padding:.8rem .5rem .8rem 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{color:var(--ink)}tbody th{font-weight:400;color:var(--soft)}
+th:first-child,td:first-child{width:42%}.yes{color:var(--brand);font-weight:650}
 footer{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;margin-top:2.25rem}
 footer a{padding:.4rem 0}
 .help{max-width:42rem}
