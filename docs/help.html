@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1819">
+<title>Set up or uninstall Stash</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="help">
+<p><a href="./">Back to install</a></p>
+<h1>Set up or uninstall</h1>
+
+<section id="setup">
+<h2>Finish setup</h2>
+<h3>Stash</h3>
+<ol>
+<li>In Setup, open Custom Metadata Types, then Stash Profile, Manage Records and Default. Set <b>Allowed Objects</b>, such as Case.</li>
+<li>Give people who upload the <b>Stash Guest Access</b> permission set.</li>
+<li>In Setup, open Apex Classes and choose Schedule Apex. Run <b>StashSessionCleanup</b> daily at 3 AM. It deletes files that never reached a record after 30 days.</li>
+<li>Add <b>Stash Uploader</b> to a record page, site page or flow screen.</li>
+</ol>
+<h3>Stash Lite</h3>
+<ol>
+<li>In Setup, open Custom Metadata Types, then Stash Lite Profile, Manage Records and Default. Set <b>Allowed Objects</b>.</li>
+<li>Give people who upload the <b>Stash Lite Access</b> permission set.</li>
+<li>Add <b>Stash Lite Uploader</b> to a record page, site page or flow screen.</li>
+</ol>
+<h3>Experience Cloud sites</h3>
+<ol>
+<li>In Setup, turn on <b>Allow site guest users to upload files</b>.</li>
+<li>Give the site's guest user the permission set for your uploader.</li>
+<li>Publish the site, then test an upload in a private window.</li>
+</ol>
+</section>
+
+<section id="uninstall">
+<h2>Uninstall</h2>
+<p class="status">This deletes the uploader's settings and upload records for good. Your uploaded files stay. Export any records you need for an audit first.</p>
+<ol>
+<li>Take the uploader off every page and flow, and delete old flow versions that use it.</li>
+<li>For Stash, open Scheduled Jobs in Setup and delete the StashSessionCleanup job.</li>
+<li>Remove its permission sets from everyone, including the site's guest user.</li>
+<li>In Setup, open <b>Installed Packages</b> and choose Uninstall. If Salesforce lists something still using it, remove that and try again.</li>
+</ol>
+<p>If it isn't in Installed Packages, it was deployed with the Salesforce CLI and has to be removed that way.</p>
+</section>
+
+<section id="security">
+<h2>Security</h2>
+<p>Stash runs inside your org and sends no data anywhere else. This site has no tracking and never sees your login.</p>
+<p>Working under SOC 2, HIPAA or ISO 27001? <a href="https://github.com/Ryan-R85/Stash/blob/main/COMPLIANCE.md">See what Stash covers and what it doesn't</a>.</p>
+</section>
+</main>
+</body>
+</html>
