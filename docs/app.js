@@ -1,25 +1,28 @@
-// Fills in the install links from packages.json. One click here opens Salesforce's own install screen.
-const ID = /^04t[A-Za-z0-9]{12}(?:[A-Za-z0-9]{3})?$/;
-const PATH = '.salesforce.com/packaging/installPackage.apexp?p0=';
+const box = document.getElementById('get');
+const show = (id, on) => { document.getElementById(id).hidden = !on; };
+let pick = null;
 
-function say(text) {
-    const box = document.getElementById('status');
-    box.textContent = text;
-    box.hidden = false;
-}
+// Put the visitor's own system first. They can still choose the other one.
+const agent = navigator.userAgent;
+const phone = /Android|iPhone|iPad|Mobile/i.test(agent) || (/Mac/.test(agent) && navigator.maxTouchPoints > 1);
+if (/Windows/.test(agent)) document.querySelector('.os').prepend(document.querySelector('[data-os=Windows]'));
 
-fetch('packages.json', { cache: 'no-store' })
-    .then((r) => { if (!r.ok) throw new Error('not found'); return r.json(); })
-    .then(({ release }) => {
-        if (!release || !ID.test(release.stash) || !ID.test(release.lite)) {
-            say('Coming soon. The first version isn’t out yet.');
-            return;
-        }
-        document.querySelectorAll('.actions').forEach((box) => {
-            const id = release[box.dataset.key];
-            box.querySelector('.go').href = 'https://login' + PATH + id;
-            box.querySelector('.alt').href = 'https://test' + PATH + id;
-            box.hidden = false;
-        });
-    })
-    .catch(() => say('The install links didn’t load. Reload the page to try again.'));
+document.querySelectorAll('[data-file]').forEach((button) => button.addEventListener('click', () => {
+    pick = button.dataset;
+    document.getElementById('get-title').textContent = 'Install ' + pick.name;
+    show('ask', true);
+    show('next', false);
+    show('phone', phone);
+    box.showModal();
+}));
+document.querySelectorAll('[data-os]').forEach((button) => button.addEventListener('click', () => {
+    const os = button.dataset.os;
+    const link = document.getElementById('again');
+    link.href = 'download/' + pick.file + '-' + os + '.zip';
+    link.click();
+    show('steps-Mac', os === 'Mac');
+    show('steps-Windows', os === 'Windows');
+    show('ask', false);
+    show('next', true);
+}));
+document.getElementById('close').addEventListener('click', () => box.close());

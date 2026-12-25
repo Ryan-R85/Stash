@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0d1819">
 <title>Set up or uninstall Stash</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <main class="help">
@@ -46,9 +46,8 @@
 <li>Take the uploader off every page and flow, and delete old flow versions that use it.</li>
 <li>For Stash, open Scheduled Jobs in Setup and delete the StashSessionCleanup job.</li>
 <li>Remove its permission sets from everyone, including the site's guest user.</li>
-<li>In Setup, open <b>Installed Packages</b> and choose Uninstall. If Salesforce lists something still using it, remove that and try again.</li>
+<li>Ask whoever installed it to remove it with the Salesforce CLI. It isn't in Installed Packages, because it was installed directly.</li>
 </ol>
-<p>If it isn't in Installed Packages, it was deployed with the Salesforce CLI and has to be removed that way.</p>
 </section>
 
 <section id="security">

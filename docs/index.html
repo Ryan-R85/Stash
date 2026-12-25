@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0d1819">
 <meta name="description" content="File uploads for Salesforce records, flows and sites. Pick one, log in, click Install.">
 <title>Install Stash for Salesforce</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <main>
@@ -18,22 +18,21 @@
 <h1>Stash for Salesforce</h1>
 <p><span>File uploads for records, flows and sites.</span> <span>Pick one, log in, click Install.</span></p>
 </header>
-<p id="status" class="status" role="status" hidden></p>
 <div class="cards">
 <article class="card">
-<img src="img/stash.webp?v=3" width="1280" height="752" alt="Stash: a large drop area with a counter showing 3 of 20 files">
+<img src="img/stash.webp?v=5" width="1280" height="752" alt="Stash: a large drop area with a counter showing 3 of 20 files">
 <div class="body">
 <h2>Stash</h2>
 <p>For public sites and sensitive files. It blocks guest uploads from other forms in your org.</p>
-<div class="actions" data-key="stash" hidden><a class="go" target="_blank" rel="noopener">Install Stash</a><a class="alt" target="_blank" rel="noopener">Use a sandbox instead</a></div>
+<div class="actions"><button type="button" class="go" data-file="Stash" data-name="Stash">Install Stash</button></div>
 </div>
 </article>
 <article class="card">
-<img src="img/lite.webp?v=3" width="1280" height="752" alt="Stash Lite: a Salesforce upload button above a plain list of three files">
+<img src="img/lite.webp?v=5" width="1280" height="752" alt="Stash Lite: a Salesforce upload button above a plain list of three files">
 <div class="body">
 <h2>Stash Lite</h2>
 <p>For simple pages and flows inside your company.</p>
-<div class="actions" data-key="lite" hidden><a class="go" target="_blank" rel="noopener">Install Stash Lite</a><a class="alt" target="_blank" rel="noopener">Use a sandbox instead</a></div>
+<div class="actions"><button type="button" class="go" data-file="Stash-Lite" data-name="Stash Lite">Install Stash Lite</button></div>
 </div>
 </article>
 </div>
@@ -52,6 +51,29 @@
 </section>
 <footer><a href="help.html#setup">Finish setup</a><a href="help.html#uninstall">Uninstall</a><a href="help.html#security">Security</a></footer>
 </main>
-<script src="app.js?v=3"></script>
+<dialog id="get" aria-labelledby="get-title">
+<div id="ask">
+<h2 id="get-title">Install Stash</h2>
+<p>Which computer are you on?</p>
+<p id="phone" class="status" hidden>You're on a phone. Open this page on a Mac or Windows computer to install.</p>
+<div class="os"><button type="button" class="go" data-os="Mac">Mac</button><button type="button" class="go" data-os="Windows">Windows</button></div>
+</div>
+<div id="next" hidden>
+<h2>Your download has started</h2>
+<ol id="steps-Mac" hidden>
+<li>Open the zip, then open <b>Install Stash</b> in the new folder.</li>
+<li>The first time, your Mac blocks it. Go to System Settings, then Privacy &amp; Security, and choose <b>Open Anyway</b>.</li>
+<li>Log in to your org and click <b>Install now</b>.</li>
+</ol>
+<ol id="steps-Windows" hidden>
+<li>Right-click the zip and choose <b>Extract All</b>. Open <b>Install Stash</b> in the new folder.</li>
+<li>If Windows shows a warning, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+<li>Log in to your org and click <b>Install now</b>.</li>
+</ol>
+<p><a id="again">Download again</a></p>
+</div>
+<button type="button" class="close" id="close">Close</button>
+</dialog>
+<script src="app.js?v=5"></script>
 </body>
 </html>
